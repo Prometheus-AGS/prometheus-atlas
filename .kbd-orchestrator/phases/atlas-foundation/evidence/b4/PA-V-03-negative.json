@@ -1,0 +1,33 @@
+{
+  "scenario": "PA-V-03",
+  "mode": "negative",
+  "result": "EXPECTED_MISMATCH",
+  "comparisons": [
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "qualified exact historic revision baseline",
+      "actual": [
+        "version/demo-component@1.0.0"
+      ],
+      "expected": [
+        "version/demo-component@1.0.0"
+      ],
+      "match": true
+    },
+    {
+      "label": "qualified exact historic revision false expected",
+      "actual": [
+        "version/demo-component@1.0.0"
+      ],
+      "expected": [
+        "version/demo-component@1.1.0"
+      ],
+      "match": false
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "after",
+  "storyId": "PA-OS-001",
+  "revision": "v0.1-atlas-outcome-local",
+  "beforeRevision": "v0.1-atlas-origin-draft",
+  "beforeSha256": "1cca59bca2bfe78eb39492edaf4a3b8732802bc4dedb5351766b58f57aa62eb0",
+  "release": {
+    "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+    "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+    "claim": "candidate",
+    "fixtureClass": "real"
+  },
+  "reviewer": "Loci, actual observed local product qualification; operator has not authorized release",
+  "narrative": {
+    "delivered": "Rust REST and MCP catalog, versioned native SurrealDB 4.1.5 graph, scoped immutable changes/receipts, deterministic planning resolution, nine-source initial assessment conversion. All seven observed local workflows and seven deliberate oracle-failure controls passed with independently scoped readback.",
+    "delta": "Real source qualification was preceded by three preserved packet failures: missing MCP client feature, mechanical Clippy warning, Viewer authentication headers. Exact runtime outcome passed on unchanged product binary; canonical signed per-item gate receipt admission is a distinct remaining blocker. Cases use synthetic metadata not actual customer records or production tenants; broad catalog inventory incomplete.",
+    "userSignal": "Travis approved Origin, scope and bounded local qualification, not production deployment. No external user evaluation yet.",
+    "businessImpact": "Not measured; correct scoped planning and graph traversal demonstrated in isolated cases. Comparative cost, latency and planning quality versus flat retrieval on real authorized tasks remain to be measured."
+  },
+  "scenes": [
+    {
+      "id": "PA-S01",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-01-actual",
+          "scenarioId": "PA-V01",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "13 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 4 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-01-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "5a377240dc4af7d8afa3df16e1e66248df9b38d593c43654f2ee6debd1990297"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S02",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-02-actual",
+          "scenarioId": "PA-V02",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "17 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-02-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "6c6300435d7b6eafeb71e976c8c9b6a8a9d711c6d8c5ea11857ce6ca88adba68"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S03",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-03-actual",
+          "scenarioId": "PA-V03",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "10 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-03-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "d67e3d5da34bd5064c75f152cb5a5f3b73b064d1f2ccc60fbe5652219a21542e"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S04",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-04-actual",
+          "scenarioId": "PA-V04",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "16 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 1 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-04-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "3c3b3da266c3b841fafffc908334067e1b443315202c06b206424d6e0e21ba2c"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S05",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-05-actual",
+          "scenarioId": "PA-V05",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "14 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-05-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "969503ab19f5b37850c591a3f1553554be4fd7775a0f87eafe9141a8419d2872"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S06",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-06-actual",
+          "scenarioId": "PA-V06",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "22 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-06-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "7e0b8e184d7ff52775371f5ea40a6f8ac0330ef463d1af65e324b3de094afa56"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S07",
+      "status": "met",
+      "evidence": [
+        {
+          "id": "PA-V-07-actual",
+          "scenarioId": "PA-V07",
+          "kind": "finished_workflow_run",
+          "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+          "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+          "fixtureClass": "real",
+          "outcome": "passed",
+          "observed": "11 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed). Actual product and actual services; synthetic identities, reference metadata and fixture receipts, not clinical or production data.",
+          "sourceRef": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-07-scenario.json",
+          "verifier": "Loci, frozen independent reference comparison and separately scoped database Viewer (not canonical signed gate receipt)",
+          "artifactSha256": "c5d0c4c0a79485dec8019a7d48c162b36c56321a46314f47f6b48d536aa18675"
+        }
+      ],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    }
+  ]
+}

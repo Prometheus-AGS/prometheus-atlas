@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "PA-OS-001",
+  "beforeSha256": "1cca59bca2bfe78eb39492edaf4a3b8732802bc4dedb5351766b58f57aa62eb0",
+  "release": {
+    "build": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+    "target": "isolated-macOS-arm64-surrealdb-4.1.5",
+    "claim": "candidate",
+    "fixtureClass": "real"
+  },
+  "complete": true,
+  "meaning": "submitted metadata consistency only; not an adoption, authenticated evidence check, release or production attestation",
+  "scenes": [
+    {
+      "id": "PA-S01",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S02",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S03",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S04",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S05",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S06",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    },
+    {
+      "id": "PA-S07",
+      "mustProve": true,
+      "status": "met",
+      "gaps": [],
+      "nextAction": "Retain signed-provenance admission gap separately; no production release or unmeasured performance claim."
+    }
+  ],
+  "valueReview": []
+}

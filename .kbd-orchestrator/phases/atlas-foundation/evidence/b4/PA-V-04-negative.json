@@ -1,0 +1,31 @@
+{
+  "scenario": "PA-V-04",
+  "mode": "negative",
+  "result": "EXPECTED_MISMATCH",
+  "comparisons": [
+    {
+      "label": "actual replay head and receipt count baseline",
+      "actual": [
+        11,
+        1
+      ],
+      "expected": [
+        11,
+        1
+      ],
+      "match": true
+    },
+    {
+      "label": "actual replay head and receipt count false expected",
+      "actual": [
+        11,
+        1
+      ],
+      "expected": [
+        12,
+        2
+      ],
+      "match": false
+    }
+  ]
+}

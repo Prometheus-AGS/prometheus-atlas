@@ -1,0 +1,151 @@
+{
+  "scenario": "PA-V-04",
+  "mode": "scenario",
+  "result": "PASS",
+  "comparisons": [
+    {
+      "label": "initial head",
+      "actual": 10,
+      "expected": 10,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "after new head",
+      "actual": 11,
+      "expected": 11,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "exact replay receipt",
+      "actual": {
+        "request_id": "create-demo",
+        "tenant": "manage",
+        "actor": "manage-author",
+        "revision": 11,
+        "snapshot_digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+        "payload_digest": "67ae4787a53a6284651d2f1a42565e3483f8aec8714fe2030f060427065065a0",
+        "issued_at": 1798307523
+      },
+      "expected": {
+        "request_id": "create-demo",
+        "tenant": "manage",
+        "actor": "manage-author",
+        "revision": 11,
+        "snapshot_digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+        "payload_digest": "67ae4787a53a6284651d2f1a42565e3483f8aec8714fe2030f060427065065a0",
+        "issued_at": 1798307523
+      },
+      "match": true
+    },
+    {
+      "label": "exact replay head",
+      "actual": 11,
+      "expected": 11,
+      "match": true
+    },
+    {
+      "label": "exact replay counts",
+      "actual": [
+        12,
+        11,
+        1,
+        0
+      ],
+      "expected": [
+        12,
+        11,
+        1,
+        0
+      ],
+      "match": true
+    },
+    {
+      "label": "native relation and endpoints",
+      "actual": [
+        [
+          "manage/demo-component@1.0.0",
+          "manage/demo-capability@1",
+          "provides"
+        ]
+      ],
+      "expected": [
+        [
+          "manage/demo-component@1.0.0",
+          "manage/demo-capability@1",
+          "provides"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 409,
+      "expected": 409,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 409,
+      "expected": 409,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 403,
+      "expected": 403,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 403,
+      "expected": 403,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 400,
+      "expected": 400,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 400,
+      "expected": 400,
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 400,
+      "expected": 400,
+      "match": true
+    },
+    {
+      "label": "no unintended mutations",
+      "actual": [
+        12,
+        11,
+        1,
+        0
+      ],
+      "expected": [
+        12,
+        11,
+        1,
+        0
+      ],
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "scenario": "PA-V-03",
+  "mode": "scenario",
+  "result": "PASS",
+  "comparisons": [
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "qualified exact historic revision",
+      "actual": [
+        "version/demo-component@1.0.0"
+      ],
+      "expected": [
+        "version/demo-component@1.0.0"
+      ],
+      "match": true
+    },
+    {
+      "label": "old status",
+      "actual": "QUALIFIED_FOR_SCOPE",
+      "expected": "QUALIFIED_FOR_SCOPE",
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "POST /v1/evidence/receipts status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "new planned status",
+      "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+      "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "historical result retained",
+      "actual": {
+        "algorithm": "atlas-directed-constraints/1",
+        "disposition": "QUALIFIED_FOR_SCOPE",
+        "evidence_ids": [
+          "version/fixture-receipt-A"
+        ],
+        "gaps": [],
+        "id": "ecda4c115e872ee23ddd8f2d8eb0bdc98ab9d6e7e3c76a87fdcbb75b1b25b323",
+        "informational_impacts": [],
+        "paths": [],
+        "rejected": [],
+        "request": {
+          "approved_requirement_refs": [
+            "REQ-1"
+          ],
+          "constraints": {},
+          "environment": "isolated-mac",
+          "fixture": "fixture-1",
+          "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+          "limits": {
+            "depth": 8,
+            "edges": 2000,
+            "nodes": 500,
+            "options": 50
+          },
+          "required_capability_ids": [
+            "versioned"
+          ],
+          "snapshot": 2,
+          "text": null
+        },
+        "required": [
+          "REQ-1"
+        ],
+        "selected": [
+          "version/demo-component@1.0.0"
+        ],
+        "snapshot": 2,
+        "snapshot_digest": "6b0806f1bfc805b5345aab33855ac6288c20a1bc070f1964fc4c75d57a7ab87b"
+      },
+      "expected": {
+        "algorithm": "atlas-directed-constraints/1",
+        "disposition": "QUALIFIED_FOR_SCOPE",
+        "evidence_ids": [
+          "version/fixture-receipt-A"
+        ],
+        "gaps": [],
+        "id": "ecda4c115e872ee23ddd8f2d8eb0bdc98ab9d6e7e3c76a87fdcbb75b1b25b323",
+        "informational_impacts": [],
+        "paths": [],
+        "rejected": [],
+        "request": {
+          "approved_requirement_refs": [
+            "REQ-1"
+          ],
+          "constraints": {},
+          "environment": "isolated-mac",
+          "fixture": "fixture-1",
+          "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+          "limits": {
+            "depth": 8,
+            "edges": 2000,
+            "nodes": 500,
+            "options": 50
+          },
+          "required_capability_ids": [
+            "versioned"
+          ],
+          "snapshot": 2,
+          "text": null
+        },
+        "required": [
+          "REQ-1"
+        ],
+        "selected": [
+          "version/demo-component@1.0.0"
+        ],
+        "snapshot": 2,
+        "snapshot_digest": "6b0806f1bfc805b5345aab33855ac6288c20a1bc070f1964fc4c75d57a7ab87b"
+      },
+      "match": true
+    },
+    {
+      "label": "native old proof persisted",
+      "actual": 1,
+      "expected": 1,
+      "match": true
+    }
+  ]
+}

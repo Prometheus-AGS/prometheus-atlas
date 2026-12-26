@@ -1,0 +1,113 @@
+{
+  "phase": "atlas-foundation",
+  "projectId": "41bf5c00-f169-4bfa-b6c7-43c99f154486",
+  "runId": "atlas-foundation-20261226T122048Z",
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "executedBy": {
+    "harness": "Codex local orchestration + actual rmcp client + independent Surreal Viewer",
+    "version": "local candidate 574d28c and observer-only b1b3b8e",
+    "model": "Loci (local reviewer Qwen3:8b; no model inference during tests)"
+  },
+  "candidate": {
+    "sourceCommit": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+    "oracleCommit": "b1b3b8ef1474c7d0335edd17286386346acdce35"
+  },
+  "sourceDigests": {
+    "Cargo.lock": "d678ae0540578397ebb6877ec9e55c6ff71cd3f2df2acf49e87b82209acc4238",
+    "Cargo.toml": "f6251405ce761c1b900d00aab4e12ad6c5fb3442f447869ced89f49c1713a607",
+    "catalog/candidates/cases/atlas-reference-expectations.json": "187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47",
+    "crates/atlas-application/Cargo.toml": "d08bc36f1f06d16f6fd38d7c669d8b5ad1f6224576c1487aca56529d138ff4a2",
+    "crates/atlas-application/src/lib.rs": "839b57545d1afa8bd06af94432ed3c7dd5f639ad2adb36840c407508d47f2fe0",
+    "crates/atlas-application/src/resolve.rs": "9c195a0e2b32d72a7ab26aaba7430104e8fe260e12978271d4ff8d95e660ab17",
+    "crates/atlas-domain/Cargo.toml": "546af3d60dd63e6511c96f805039b8113d0afbc690cada1275c30b1efe32b68a",
+    "crates/atlas-domain/src/import.rs": "72097e2514517e1b20bb8439873a5f93fb8ecb6993a913dd8651f4d77d8bf793",
+    "crates/atlas-domain/src/lib.rs": "ae1d12f2bd3202b2a7d56e563f172dc304cd6017b4ed2ffb27e99c4743d88cfd",
+    "crates/atlas-service/Cargo.toml": "7f5e803cd39b1597f5922da5e56908ed0774e2d75218664bac5d8f2a2398ee59",
+    "crates/atlas-service/src/auth.rs": "e0c432159c9e6b3be1db2f56a1d17e211b35b28ca8a3d1f92882d6960e4bcf57",
+    "crates/atlas-service/src/main.rs": "2bbcc17fc95e2414dfaebe0e008f2fe88a671c402f66daaac64c60d0a463d275",
+    "crates/atlas-service/src/mcp.rs": "8e92766356f42aeb3403a536815ef3a9eb105270fd552584cbcab214d64299ec",
+    "crates/atlas-service/src/rest.rs": "ff86aa2ba43df30eda014fd54d40446b9b0bf4d06c5bb411d93840db6ba6fe7f",
+    "crates/atlas-surreal/Cargo.toml": "524cbc7f65fc87bc1f2e6680a1a29dfed197c664912885acb8ead4ef40a16bc8",
+    "crates/atlas-surreal/src/commit.surql": "a6f10737b4776de6a176614d6f52eea5290186a884bb976a1f309b7d233ed5b4",
+    "crates/atlas-surreal/src/lib.rs": "25ba2d256f25bba54d5727b622438f7f01b4d7519cedfd9cabdabc5e1fc77bb6",
+    "crates/atlas-surreal/src/schema.surql": "1df77ceb306de254e92f4e7ca5ba54d19e418f2c68f1e752253912eb5d591827",
+    "docs/specification/NEGATIVE-CONTROL-MATRIX.md": "6af5d79a8884f46f6afe8d3dd16f058f90690442ce1befc63e492e23c1e13f66",
+    "scripts/b4-atlas.py": "3dd64ccfe50f5e7f15edd2732887144905c9e1885661fd78919248ee79c1c1d2",
+    "scripts/vlbv-atlas.sh": "7148864efd59474d051e4f578524be610d8a8a3b51b5b3046f3ecbb2e9fa1ddd",
+    "tests/features/atlas_foundation.feature": "7aa02342c3287936e7abf5e69d1937feb66a9a5002a5e9aadb04af4a276cb7da",
+    "tests/vlbv/atlas_oracle.rs": "0fcda0aa44df825ba72ab02c4b6374d8984bd2f6131d589dcd2dac7cf3434ae3",
+    "tests/vlbv/drive.py": "764778499f717153ebdab85f60748494c2019122844f5e946a2885d48c3cf1a3"
+  },
+  "scenarios": [
+    {
+      "id": "PA-V-01",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "13 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 4 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-01-scenario.json sha256=5a377240dc4af7d8afa3df16e1e66248df9b38d593c43654f2ee6debd1990297; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-01-negative.json sha256=4e78f99060cab8570380b75855e81e28b3bc62037fbec74a43fcfdbe9c156894; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    },
+    {
+      "id": "PA-V-02",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "17 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-02-scenario.json sha256=6c6300435d7b6eafeb71e976c8c9b6a8a9d711c6d8c5ea11857ce6ca88adba68; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-02-negative.json sha256=087f7d6c5f5746fcadbbf42c8dbf0b68e9cb688fb583ee759f76f3e238d16633; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    },
+    {
+      "id": "PA-V-03",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "10 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-03-scenario.json sha256=d67e3d5da34bd5064c75f152cb5a5f3b73b064d1f2ccc60fbe5652219a21542e; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-03-negative.json sha256=5c20b04a935607df15808ed97cc43ac27e830918c8e358396183a93699679dd0; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    },
+    {
+      "id": "PA-V-04",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "16 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 1 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-04-scenario.json sha256=3c3b3da266c3b841fafffc908334067e1b443315202c06b206424d6e0e21ba2c; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-04-negative.json sha256=aedb6edf4f854e4eb67fa055b6b82fa50738a0d87b78a0220ddac22a61979237; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    },
+    {
+      "id": "PA-V-05",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "14 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-05-scenario.json sha256=969503ab19f5b37850c591a3f1553554be4fd7775a0f87eafe9141a8419d2872; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-05-negative.json sha256=2ffbc43f09040a6e2041922d194fa993ed929ae92de2e1b3911d72e3b362cda4; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    },
+    {
+      "id": "PA-V-06",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "22 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-06-scenario.json sha256=7e0b8e184d7ff52775371f5ea40a6f8ac0330ef463d1af65e324b3de094afa56; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-06-negative.json sha256=58af91e5ed09219c85abc705beddc2af0d6dbd2655e86fb70fe1a6f959d9648a; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    },
+    {
+      "id": "PA-V-07",
+      "status": "PASS",
+      "attempted": "Actual isolated Atlas REST/MCP/SurrealDB synthetic reference scenario and explicit sensitivity command",
+      "observed": "11 exact positive/control comparisons passed, independent deliberately false expected fact rejected (exit 42; 2 baseline comparisons passed).",
+      "evidence": ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-07-scenario.json sha256=c5d0c4c0a79485dec8019a7d48c162b36c56321a46314f47f6b48d536aa18675; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/PA-V-07-negative.json sha256=46e7cb6d46521eee8279171c8de255f2404eb22e4c83ab9a71b3a8c273ba7f27; .kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json sha256=9b0f316aa72be15c80091535f5351d42eaf7435ceb108b6bb8162466651dff61"
+    }
+  ],
+  "budgetConsumption": {
+    "source": "Elapsed from 16:32:20Z operator decision; exact packet timers; separately authorized extensions. Tool call/no-progress cumulative counters not independently metered. Do not invent values.",
+    "values": {
+      "timeMinutes": {
+        "class": "estimate",
+        "value": 82.7
+      },
+      "toolCalls": {
+        "class": "unknown",
+        "value": null
+      },
+      "repairAttempts": {
+        "class": "measured",
+        "value": 3
+      },
+      "noProgress": {
+        "class": "unknown",
+        "value": null
+      }
+    }
+  }
+}

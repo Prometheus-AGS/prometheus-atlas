@@ -1,0 +1,263 @@
+{
+  "scenario": "PA-V-06",
+  "mode": "scenario",
+  "result": "PASS",
+  "comparisons": [
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "old exact tuple",
+      "actual": "QUALIFIED_FOR_SCOPE",
+      "expected": "QUALIFIED_FOR_SCOPE",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "unrelated",
+      "actual": "QUALIFIED_FOR_SCOPE",
+      "expected": "QUALIFIED_FOR_SCOPE",
+      "match": true
+    },
+    {
+      "label": "POST /v1/catalog/changes status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "new tuple status",
+      "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+      "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "unrelated exact tuple remains",
+      "actual": "QUALIFIED_FOR_SCOPE",
+      "expected": "QUALIFIED_FOR_SCOPE",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "historical exact proof retained",
+      "actual": {
+        "algorithm": "atlas-directed-constraints/1",
+        "disposition": "QUALIFIED_FOR_SCOPE",
+        "evidence_ids": [
+          "evidence/fixture-receipt-A"
+        ],
+        "gaps": [],
+        "id": "d3cb488c8d7c8fc82ab5d0928b20e11b864d6d4ac7997a4f0a48ed9c57bf1ba0",
+        "informational_impacts": [],
+        "paths": [
+          {
+            "evidence_ids": [],
+            "from": "evidence/demo-component@1.0.0",
+            "id": "evidence/tuple-contract",
+            "informational_requirements": [],
+            "relation": "requires",
+            "source": {
+              "relative_path": "fixture.txt",
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "tenant": "evidence",
+            "to": "evidence/fixture-contract@1",
+            "version_req": null
+          }
+        ],
+        "rejected": [],
+        "request": {
+          "approved_requirement_refs": [
+            "REQ-1"
+          ],
+          "constraints": {},
+          "environment": "isolated-mac",
+          "fixture": "fixture-1",
+          "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+          "limits": {
+            "depth": 8,
+            "edges": 2000,
+            "nodes": 500,
+            "options": 50
+          },
+          "required_capability_ids": [
+            "tuple"
+          ],
+          "snapshot": 3,
+          "text": null
+        },
+        "required": [
+          "REQ-1"
+        ],
+        "selected": [
+          "evidence/demo-component@1.0.0",
+          "evidence/fixture-contract@1"
+        ],
+        "snapshot": 3,
+        "snapshot_digest": "fe6a7bff51f7f373c1b35a967cbaca7617df2635cfc2370681763ef6e7876dca"
+      },
+      "expected": {
+        "algorithm": "atlas-directed-constraints/1",
+        "disposition": "QUALIFIED_FOR_SCOPE",
+        "evidence_ids": [
+          "evidence/fixture-receipt-A"
+        ],
+        "gaps": [],
+        "id": "d3cb488c8d7c8fc82ab5d0928b20e11b864d6d4ac7997a4f0a48ed9c57bf1ba0",
+        "informational_impacts": [],
+        "paths": [
+          {
+            "evidence_ids": [],
+            "from": "evidence/demo-component@1.0.0",
+            "id": "evidence/tuple-contract",
+            "informational_requirements": [],
+            "relation": "requires",
+            "source": {
+              "relative_path": "fixture.txt",
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "tenant": "evidence",
+            "to": "evidence/fixture-contract@1",
+            "version_req": null
+          }
+        ],
+        "rejected": [],
+        "request": {
+          "approved_requirement_refs": [
+            "REQ-1"
+          ],
+          "constraints": {},
+          "environment": "isolated-mac",
+          "fixture": "fixture-1",
+          "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+          "limits": {
+            "depth": 8,
+            "edges": 2000,
+            "nodes": 500,
+            "options": 50
+          },
+          "required_capability_ids": [
+            "tuple"
+          ],
+          "snapshot": 3,
+          "text": null
+        },
+        "required": [
+          "REQ-1"
+        ],
+        "selected": [
+          "evidence/demo-component@1.0.0",
+          "evidence/fixture-contract@1"
+        ],
+        "snapshot": 3,
+        "snapshot_digest": "fe6a7bff51f7f373c1b35a967cbaca7617df2635cfc2370681763ef6e7876dca"
+      },
+      "match": true
+    },
+    {
+      "label": "POST /v1/evidence/receipts status",
+      "actual": 403,
+      "expected": 403,
+      "match": true
+    },
+    {
+      "label": "POST /v1/evidence/receipts status",
+      "actual": 403,
+      "expected": 403,
+      "match": true
+    },
+    {
+      "label": "no unauthorized receipt effects",
+      "actual": [
+        5,
+        4,
+        8,
+        9
+      ],
+      "expected": [
+        5,
+        4,
+        8,
+        9
+      ],
+      "match": true
+    },
+    {
+      "label": "POST /v1/evidence/receipts status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "failed evidence blocks exact new tuple",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/evidence/receipts status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "revoked exact receipt blocks new tuple",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "unrelated stays qualified after revocation",
+      "actual": "QUALIFIED_FOR_SCOPE",
+      "expected": "QUALIFIED_FOR_SCOPE",
+      "match": true
+    }
+  ]
+}

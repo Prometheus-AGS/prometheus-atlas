@@ -2,7 +2,7 @@
 
 Atlas helps an agent assembling an application discover the capabilities we already have, along with their exact versions, constraints and evidence. It is a **planning aid, not an execution authority**.
 
-> Foundation candidate. Rust implementation and local qualification are separate. No production release, infrastructure provisioning, customer-data access, deployment proof, or certification is implied.
+> Foundation candidate: locked Rust check/build/Clippy passed; all seven actual isolated behavior scenarios and seven explicit sensitivity checks passed. Formal KBD closure remains blocked by missing native per-item signed receipt admission. No production release or customer-data access. See [Outcome Story](docs/origin/OUTCOME-STORY.md).
 
 ## Why Atlas
 

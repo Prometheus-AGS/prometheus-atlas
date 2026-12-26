@@ -1,0 +1,101 @@
+{
+  "scenario": "PA-V-07",
+  "mode": "scenario",
+  "result": "PASS",
+  "comparisons": [
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "UAR required projection",
+      "actual": [
+        "UAR-LIFECYCLE-01"
+      ],
+      "expected": [
+        "UAR-LIFECYCLE-01"
+      ],
+      "match": true
+    },
+    {
+      "label": "Boss informational impact",
+      "actual": [
+        "BOSS-FALLBACK-01"
+      ],
+      "expected": [
+        "BOSS-FALLBACK-01"
+      ],
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "Boss approved projection",
+      "actual": [
+        "BOSS-FALLBACK-01"
+      ],
+      "expected": [
+        "BOSS-FALLBACK-01"
+      ],
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "contradictory intent blocked",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "unknown capability blocked",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "no catalog writes",
+      "actual": {
+        "digest": "6745c4ac2fa2e2d229f8fa41ac74c847b92e4d355d60e4f24adbc38aeb39e578",
+        "revision": 1
+      },
+      "expected": {
+        "digest": "6745c4ac2fa2e2d229f8fa41ac74c847b92e4d355d60e4f24adbc38aeb39e578",
+        "revision": 1
+      },
+      "match": true
+    },
+    {
+      "label": "no effects",
+      "actual": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "expected": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "match": true
+    }
+  ]
+}

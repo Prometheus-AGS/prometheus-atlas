@@ -1,0 +1,1501 @@
+[
+  {
+    "file": "PA-V-01-negative.json",
+    "sha256": "4e78f99060cab8570380b75855e81e28b3bc62037fbec74a43fcfdbe9c156894",
+    "observation": {
+      "scenario": "PA-V-01",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "POST /v1/discovery status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "MCP no error",
+          "actual": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "label": "REST/MCP discovery parity",
+          "actual": [
+            {
+              "claim": "documented-candidate",
+              "id": "alpha/fhir-r4@design-0.1",
+              "reasons": [
+                "documented capability match at bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+                "Independent qualification of this exact tuple, environment and fixture is not established"
+              ],
+              "status": "CANDIDATE_NEEDS_QUALIFICATION",
+              "version": "design-0.1"
+            }
+          ],
+          "expected": [
+            {
+              "id": "alpha/fhir-r4@design-0.1",
+              "claim": "documented-candidate",
+              "version": "design-0.1",
+              "reasons": [
+                "documented capability match at bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+                "Independent qualification of this exact tuple, environment and fixture is not established"
+              ],
+              "status": "CANDIDATE_NEEDS_QUALIFICATION"
+            }
+          ],
+          "match": true
+        },
+        {
+          "label": "actual allowed IDs baseline",
+          "actual": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "expected": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "match": true
+        },
+        {
+          "label": "actual allowed IDs false expected",
+          "actual": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "expected": [
+            "beta/private-records@1"
+          ],
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-01-scenario.json",
+    "sha256": "5a377240dc4af7d8afa3df16e1e66248df9b38d593c43654f2ee6debd1990297",
+    "observation": {
+      "scenario": "PA-V-01",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "POST /v1/discovery status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "MCP no error",
+          "actual": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "label": "REST/MCP discovery parity",
+          "actual": [
+            {
+              "claim": "documented-candidate",
+              "id": "alpha/fhir-r4@design-0.1",
+              "reasons": [
+                "documented capability match at bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+                "Independent qualification of this exact tuple, environment and fixture is not established"
+              ],
+              "status": "CANDIDATE_NEEDS_QUALIFICATION",
+              "version": "design-0.1"
+            }
+          ],
+          "expected": [
+            {
+              "id": "alpha/fhir-r4@design-0.1",
+              "claim": "documented-candidate",
+              "version": "design-0.1",
+              "reasons": [
+                "documented capability match at bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+                "Independent qualification of this exact tuple, environment and fixture is not established"
+              ],
+              "status": "CANDIDATE_NEEDS_QUALIFICATION"
+            }
+          ],
+          "match": true
+        },
+        {
+          "label": "actual allowed IDs",
+          "actual": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "expected": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "match": true
+        },
+        {
+          "label": "claim status",
+          "actual": "documented-candidate",
+          "expected": "documented-candidate",
+          "match": true
+        },
+        {
+          "label": "not falsely qualified",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+          "match": true
+        },
+        {
+          "label": "scoped independent DB identities",
+          "actual": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "expected": [
+            "alpha/fhir-r4@design-0.1"
+          ],
+          "match": true
+        },
+        {
+          "label": "GET /v1/components/alpha/fhir-r4@design-0.1 status",
+          "actual": 404,
+          "expected": 404,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 403,
+          "expected": 403,
+          "match": true
+        },
+        {
+          "label": "GET /v1/components status",
+          "actual": 401,
+          "expected": 401,
+          "match": true
+        },
+        {
+          "label": "GET /mcp status",
+          "actual": 401,
+          "expected": 401,
+          "match": true
+        },
+        {
+          "label": "head unchanged",
+          "actual": {
+            "digest": "bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+            "revision": 3
+          },
+          "expected": {
+            "digest": "bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+            "revision": 3
+          },
+          "match": true
+        },
+        {
+          "label": "counts unchanged",
+          "actual": [
+            4,
+            3,
+            57,
+            6
+          ],
+          "expected": [
+            4,
+            3,
+            57,
+            6
+          ],
+          "match": true
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-02-negative.json",
+    "sha256": "087f7d6c5f5746fcadbbf42c8dbf0b68e9cb688fb583ee759f76f3e238d16633",
+    "observation": {
+      "scenario": "PA-V-02",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "clinical directed paths baseline",
+          "actual": [
+            "bossfang consumes fhir-r4",
+            "clinical-appliance requires bossfang",
+            "clinical-appliance requires uar",
+            "fhir-r4 requires dedicated-local-postgres",
+            "uar requires local-inference"
+          ],
+          "expected": [
+            "bossfang consumes fhir-r4",
+            "clinical-appliance requires bossfang",
+            "clinical-appliance requires uar",
+            "fhir-r4 requires dedicated-local-postgres",
+            "uar requires local-inference"
+          ],
+          "match": true
+        },
+        {
+          "label": "clinical directed paths false expected",
+          "actual": [
+            "bossfang consumes fhir-r4",
+            "clinical-appliance requires bossfang",
+            "clinical-appliance requires uar",
+            "fhir-r4 requires dedicated-local-postgres",
+            "uar requires local-inference"
+          ],
+          "expected": [
+            "bossfang consumes fhir-r4",
+            "clinical-appliance requires bossfang",
+            "clinical-appliance requires uar",
+            "fhir-r4 requires shared-cloud-postgres",
+            "uar requires local-inference"
+          ],
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-02-scenario.json",
+    "sha256": "6c6300435d7b6eafeb71e976c8c9b6a8a9d711c6d8c5ea11857ce6ca88adba68",
+    "observation": {
+      "scenario": "PA-V-02",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "clinical directed paths",
+          "actual": [
+            "bossfang consumes fhir-r4",
+            "clinical-appliance requires bossfang",
+            "clinical-appliance requires uar",
+            "fhir-r4 requires dedicated-local-postgres",
+            "uar requires local-inference"
+          ],
+          "expected": [
+            "bossfang consumes fhir-r4",
+            "clinical-appliance requires bossfang",
+            "clinical-appliance requires uar",
+            "fhir-r4 requires dedicated-local-postgres",
+            "uar requires local-inference"
+          ],
+          "match": true
+        },
+        {
+          "label": "clinical limited candidate",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+          "match": true
+        },
+        {
+          "label": "all selected paths persisted",
+          "actual": true,
+          "expected": true,
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "identity exact observed receipt",
+          "actual": [
+            "alpha/e4-positive"
+          ],
+          "expected": [
+            "alpha/e4-positive"
+          ],
+          "match": true
+        },
+        {
+          "label": "identity not production proof",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "FRF exact negative tuple",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "cycle blocked",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "9-hop limit",
+          "actual": "LIMIT_EXCEEDED",
+          "expected": "LIMIT_EXCEEDED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "version mismatch",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "placement conflict",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-03-negative.json",
+    "sha256": "5c20b04a935607df15808ed97cc43ac27e830918c8e358396183a93699679dd0",
+    "observation": {
+      "scenario": "PA-V-03",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "qualified exact historic revision baseline",
+          "actual": [
+            "version/demo-component@1.0.0"
+          ],
+          "expected": [
+            "version/demo-component@1.0.0"
+          ],
+          "match": true
+        },
+        {
+          "label": "qualified exact historic revision false expected",
+          "actual": [
+            "version/demo-component@1.0.0"
+          ],
+          "expected": [
+            "version/demo-component@1.1.0"
+          ],
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-03-scenario.json",
+    "sha256": "d67e3d5da34bd5064c75f152cb5a5f3b73b064d1f2ccc60fbe5652219a21542e",
+    "observation": {
+      "scenario": "PA-V-03",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "qualified exact historic revision",
+          "actual": [
+            "version/demo-component@1.0.0"
+          ],
+          "expected": [
+            "version/demo-component@1.0.0"
+          ],
+          "match": true
+        },
+        {
+          "label": "old status",
+          "actual": "QUALIFIED_FOR_SCOPE",
+          "expected": "QUALIFIED_FOR_SCOPE",
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "POST /v1/evidence/receipts status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "new planned status",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "historical result retained",
+          "actual": {
+            "algorithm": "atlas-directed-constraints/1",
+            "disposition": "QUALIFIED_FOR_SCOPE",
+            "evidence_ids": [
+              "version/fixture-receipt-A"
+            ],
+            "gaps": [],
+            "id": "ecda4c115e872ee23ddd8f2d8eb0bdc98ab9d6e7e3c76a87fdcbb75b1b25b323",
+            "informational_impacts": [],
+            "paths": [],
+            "rejected": [],
+            "request": {
+              "approved_requirement_refs": [
+                "REQ-1"
+              ],
+              "constraints": {},
+              "environment": "isolated-mac",
+              "fixture": "fixture-1",
+              "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+              "limits": {
+                "depth": 8,
+                "edges": 2000,
+                "nodes": 500,
+                "options": 50
+              },
+              "required_capability_ids": [
+                "versioned"
+              ],
+              "snapshot": 2,
+              "text": null
+            },
+            "required": [
+              "REQ-1"
+            ],
+            "selected": [
+              "version/demo-component@1.0.0"
+            ],
+            "snapshot": 2,
+            "snapshot_digest": "6b0806f1bfc805b5345aab33855ac6288c20a1bc070f1964fc4c75d57a7ab87b"
+          },
+          "expected": {
+            "algorithm": "atlas-directed-constraints/1",
+            "disposition": "QUALIFIED_FOR_SCOPE",
+            "evidence_ids": [
+              "version/fixture-receipt-A"
+            ],
+            "gaps": [],
+            "id": "ecda4c115e872ee23ddd8f2d8eb0bdc98ab9d6e7e3c76a87fdcbb75b1b25b323",
+            "informational_impacts": [],
+            "paths": [],
+            "rejected": [],
+            "request": {
+              "approved_requirement_refs": [
+                "REQ-1"
+              ],
+              "constraints": {},
+              "environment": "isolated-mac",
+              "fixture": "fixture-1",
+              "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+              "limits": {
+                "depth": 8,
+                "edges": 2000,
+                "nodes": 500,
+                "options": 50
+              },
+              "required_capability_ids": [
+                "versioned"
+              ],
+              "snapshot": 2,
+              "text": null
+            },
+            "required": [
+              "REQ-1"
+            ],
+            "selected": [
+              "version/demo-component@1.0.0"
+            ],
+            "snapshot": 2,
+            "snapshot_digest": "6b0806f1bfc805b5345aab33855ac6288c20a1bc070f1964fc4c75d57a7ab87b"
+          },
+          "match": true
+        },
+        {
+          "label": "native old proof persisted",
+          "actual": 1,
+          "expected": 1,
+          "match": true
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-04-negative.json",
+    "sha256": "aedb6edf4f854e4eb67fa055b6b82fa50738a0d87b78a0220ddac22a61979237",
+    "observation": {
+      "scenario": "PA-V-04",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "actual replay head and receipt count baseline",
+          "actual": [
+            11,
+            1
+          ],
+          "expected": [
+            11,
+            1
+          ],
+          "match": true
+        },
+        {
+          "label": "actual replay head and receipt count false expected",
+          "actual": [
+            11,
+            1
+          ],
+          "expected": [
+            12,
+            2
+          ],
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-04-scenario.json",
+    "sha256": "3c3b3da266c3b841fafffc908334067e1b443315202c06b206424d6e0e21ba2c",
+    "observation": {
+      "scenario": "PA-V-04",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "initial head",
+          "actual": 10,
+          "expected": 10,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "after new head",
+          "actual": 11,
+          "expected": 11,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "exact replay receipt",
+          "actual": {
+            "request_id": "create-demo",
+            "tenant": "manage",
+            "actor": "manage-author",
+            "revision": 11,
+            "snapshot_digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+            "payload_digest": "67ae4787a53a6284651d2f1a42565e3483f8aec8714fe2030f060427065065a0",
+            "issued_at": 1798307523
+          },
+          "expected": {
+            "request_id": "create-demo",
+            "tenant": "manage",
+            "actor": "manage-author",
+            "revision": 11,
+            "snapshot_digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+            "payload_digest": "67ae4787a53a6284651d2f1a42565e3483f8aec8714fe2030f060427065065a0",
+            "issued_at": 1798307523
+          },
+          "match": true
+        },
+        {
+          "label": "exact replay head",
+          "actual": 11,
+          "expected": 11,
+          "match": true
+        },
+        {
+          "label": "exact replay counts",
+          "actual": [
+            12,
+            11,
+            1,
+            0
+          ],
+          "expected": [
+            12,
+            11,
+            1,
+            0
+          ],
+          "match": true
+        },
+        {
+          "label": "native relation and endpoints",
+          "actual": [
+            [
+              "manage/demo-component@1.0.0",
+              "manage/demo-capability@1",
+              "provides"
+            ]
+          ],
+          "expected": [
+            [
+              "manage/demo-component@1.0.0",
+              "manage/demo-capability@1",
+              "provides"
+            ]
+          ],
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 409,
+          "expected": 409,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 409,
+          "expected": 409,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 403,
+          "expected": 403,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 403,
+          "expected": 403,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 400,
+          "expected": 400,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 400,
+          "expected": 400,
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 400,
+          "expected": 400,
+          "match": true
+        },
+        {
+          "label": "no unintended mutations",
+          "actual": [
+            12,
+            11,
+            1,
+            0
+          ],
+          "expected": [
+            12,
+            11,
+            1,
+            0
+          ],
+          "match": true
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-05-negative.json",
+    "sha256": "2ffbc43f09040a6e2041922d194fa993ed929ae92de2e1b3911d72e3b362cda4",
+    "observation": {
+      "scenario": "PA-V-05",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "GET /v1/catalog/snapshots/11 status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "owned restart snapshot digest baseline",
+          "actual": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+          "expected": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+          "match": true
+        },
+        {
+          "label": "owned restart snapshot digest false expected",
+          "actual": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+          "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-05-scenario.json",
+    "sha256": "969503ab19f5b37850c591a3f1553554be4fd7775a0f87eafe9141a8419d2872",
+    "observation": {
+      "scenario": "PA-V-05",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "owned database head",
+          "actual": 11,
+          "expected": 11,
+          "match": true
+        },
+        {
+          "label": "GET /v1/components/manage/demo-component@1.0.0 status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "MCP get error",
+          "actual": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "label": "REST/MCP node parity",
+          "actual": {
+            "aliases": [],
+            "capabilities": [
+              "demo"
+            ],
+            "claim": "documented-candidate",
+            "constraints": {
+              "placement": "local"
+            },
+            "deployment_status": null,
+            "id": "manage/demo-component@1.0.0",
+            "inputs": [],
+            "kind": "component",
+            "license": "MIT",
+            "name": "demo-component",
+            "outputs": [],
+            "owner": null,
+            "source": {
+              "relative_path": "fixture.txt",
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "stable_id": "manage/demo-component",
+            "tenant": "manage",
+            "version": "1.0.0"
+          },
+          "expected": {
+            "id": "manage/demo-component@1.0.0",
+            "stable_id": "manage/demo-component",
+            "tenant": "manage",
+            "kind": "component",
+            "name": "demo-component",
+            "version": "1.0.0",
+            "claim": "documented-candidate",
+            "source": {
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "relative_path": "fixture.txt",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "aliases": [],
+            "capabilities": [
+              "demo"
+            ],
+            "constraints": {
+              "placement": "local"
+            },
+            "license": "MIT",
+            "owner": null,
+            "inputs": [],
+            "outputs": [],
+            "deployment_status": null
+          },
+          "match": true
+        },
+        {
+          "label": "resource parity",
+          "actual": {
+            "id": "manage/demo-component@1.0.0",
+            "stable_id": "manage/demo-component",
+            "tenant": "manage",
+            "kind": "component",
+            "name": "demo-component",
+            "version": "1.0.0",
+            "claim": "documented-candidate",
+            "source": {
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "relative_path": "fixture.txt",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "aliases": [],
+            "capabilities": [
+              "demo"
+            ],
+            "constraints": {
+              "placement": "local"
+            },
+            "license": "MIT",
+            "owner": null,
+            "inputs": [],
+            "outputs": [],
+            "deployment_status": null
+          },
+          "expected": {
+            "id": "manage/demo-component@1.0.0",
+            "stable_id": "manage/demo-component",
+            "tenant": "manage",
+            "kind": "component",
+            "name": "demo-component",
+            "version": "1.0.0",
+            "claim": "documented-candidate",
+            "source": {
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "relative_path": "fixture.txt",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "aliases": [],
+            "capabilities": [
+              "demo"
+            ],
+            "constraints": {
+              "placement": "local"
+            },
+            "license": "MIT",
+            "owner": null,
+            "inputs": [],
+            "outputs": [],
+            "deployment_status": null
+          },
+          "match": true
+        },
+        {
+          "label": "independent readback after actual restart",
+          "actual": {
+            "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+            "revision": 11
+          },
+          "expected": {
+            "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+            "revision": 11
+          },
+          "match": true
+        },
+        {
+          "label": "GET /v1/components/manage/demo-component@1.0.0 status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "prior snapshot retained",
+          "actual": {
+            "id": "manage/demo-component@1.0.0",
+            "stable_id": "manage/demo-component",
+            "tenant": "manage",
+            "kind": "component",
+            "name": "demo-component",
+            "version": "1.0.0",
+            "claim": "documented-candidate",
+            "source": {
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "relative_path": "fixture.txt",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "aliases": [],
+            "capabilities": [
+              "demo"
+            ],
+            "constraints": {
+              "placement": "local"
+            },
+            "license": "MIT",
+            "owner": null,
+            "inputs": [],
+            "outputs": [],
+            "deployment_status": null
+          },
+          "expected": {
+            "id": "manage/demo-component@1.0.0",
+            "stable_id": "manage/demo-component",
+            "tenant": "manage",
+            "kind": "component",
+            "name": "demo-component",
+            "version": "1.0.0",
+            "claim": "documented-candidate",
+            "source": {
+              "repository": "fixture",
+              "revision": "synthetic-1",
+              "relative_path": "fixture.txt",
+              "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+            },
+            "aliases": [],
+            "capabilities": [
+              "demo"
+            ],
+            "constraints": {
+              "placement": "local"
+            },
+            "license": "MIT",
+            "owner": null,
+            "inputs": [],
+            "outputs": [],
+            "deployment_status": null
+          },
+          "match": true
+        },
+        {
+          "label": "GET /v1/components status",
+          "actual": 401,
+          "expected": 401,
+          "match": true
+        },
+        {
+          "label": "foreign MCP denied",
+          "actual": true,
+          "expected": true,
+          "match": true
+        },
+        {
+          "label": "no existence leak",
+          "actual": "NOT_FOUND",
+          "expected": "NOT_FOUND",
+          "match": true
+        },
+        {
+          "label": "GET /healthz status",
+          "actual": 503,
+          "expected": 503,
+          "match": true
+        },
+        {
+          "label": "GET /v1/components status",
+          "actual": 503,
+          "expected": 503,
+          "match": true
+        },
+        {
+          "label": "post recovery head",
+          "actual": {
+            "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+            "revision": 11
+          },
+          "expected": {
+            "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+            "revision": 11
+          },
+          "match": true
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-06-negative.json",
+    "sha256": "58af91e5ed09219c85abc705beddc2af0d6dbd2655e86fb70fe1a6f959d9648a",
+    "observation": {
+      "scenario": "PA-V-06",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "exact new tuple qualification baseline",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+          "match": true
+        },
+        {
+          "label": "exact new tuple qualification false expected",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "QUALIFIED_FOR_SCOPE",
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-06-scenario.json",
+    "sha256": "7e0b8e184d7ff52775371f5ea40a6f8ac0330ef463d1af65e324b3de094afa56",
+    "observation": {
+      "scenario": "PA-V-06",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "old exact tuple",
+          "actual": "QUALIFIED_FOR_SCOPE",
+          "expected": "QUALIFIED_FOR_SCOPE",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "unrelated",
+          "actual": "QUALIFIED_FOR_SCOPE",
+          "expected": "QUALIFIED_FOR_SCOPE",
+          "match": true
+        },
+        {
+          "label": "POST /v1/catalog/changes status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "new tuple status",
+          "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+          "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "unrelated exact tuple remains",
+          "actual": "QUALIFIED_FOR_SCOPE",
+          "expected": "QUALIFIED_FOR_SCOPE",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "historical exact proof retained",
+          "actual": {
+            "algorithm": "atlas-directed-constraints/1",
+            "disposition": "QUALIFIED_FOR_SCOPE",
+            "evidence_ids": [
+              "evidence/fixture-receipt-A"
+            ],
+            "gaps": [],
+            "id": "d3cb488c8d7c8fc82ab5d0928b20e11b864d6d4ac7997a4f0a48ed9c57bf1ba0",
+            "informational_impacts": [],
+            "paths": [
+              {
+                "evidence_ids": [],
+                "from": "evidence/demo-component@1.0.0",
+                "id": "evidence/tuple-contract",
+                "informational_requirements": [],
+                "relation": "requires",
+                "source": {
+                  "relative_path": "fixture.txt",
+                  "repository": "fixture",
+                  "revision": "synthetic-1",
+                  "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+                },
+                "tenant": "evidence",
+                "to": "evidence/fixture-contract@1",
+                "version_req": null
+              }
+            ],
+            "rejected": [],
+            "request": {
+              "approved_requirement_refs": [
+                "REQ-1"
+              ],
+              "constraints": {},
+              "environment": "isolated-mac",
+              "fixture": "fixture-1",
+              "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+              "limits": {
+                "depth": 8,
+                "edges": 2000,
+                "nodes": 500,
+                "options": 50
+              },
+              "required_capability_ids": [
+                "tuple"
+              ],
+              "snapshot": 3,
+              "text": null
+            },
+            "required": [
+              "REQ-1"
+            ],
+            "selected": [
+              "evidence/demo-component@1.0.0",
+              "evidence/fixture-contract@1"
+            ],
+            "snapshot": 3,
+            "snapshot_digest": "fe6a7bff51f7f373c1b35a967cbaca7617df2635cfc2370681763ef6e7876dca"
+          },
+          "expected": {
+            "algorithm": "atlas-directed-constraints/1",
+            "disposition": "QUALIFIED_FOR_SCOPE",
+            "evidence_ids": [
+              "evidence/fixture-receipt-A"
+            ],
+            "gaps": [],
+            "id": "d3cb488c8d7c8fc82ab5d0928b20e11b864d6d4ac7997a4f0a48ed9c57bf1ba0",
+            "informational_impacts": [],
+            "paths": [
+              {
+                "evidence_ids": [],
+                "from": "evidence/demo-component@1.0.0",
+                "id": "evidence/tuple-contract",
+                "informational_requirements": [],
+                "relation": "requires",
+                "source": {
+                  "relative_path": "fixture.txt",
+                  "repository": "fixture",
+                  "revision": "synthetic-1",
+                  "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+                },
+                "tenant": "evidence",
+                "to": "evidence/fixture-contract@1",
+                "version_req": null
+              }
+            ],
+            "rejected": [],
+            "request": {
+              "approved_requirement_refs": [
+                "REQ-1"
+              ],
+              "constraints": {},
+              "environment": "isolated-mac",
+              "fixture": "fixture-1",
+              "intent_digest": "e67361f58a6ffdf8a925d75e9e2180faa3924d33782294e7a32c81ae88c99667",
+              "limits": {
+                "depth": 8,
+                "edges": 2000,
+                "nodes": 500,
+                "options": 50
+              },
+              "required_capability_ids": [
+                "tuple"
+              ],
+              "snapshot": 3,
+              "text": null
+            },
+            "required": [
+              "REQ-1"
+            ],
+            "selected": [
+              "evidence/demo-component@1.0.0",
+              "evidence/fixture-contract@1"
+            ],
+            "snapshot": 3,
+            "snapshot_digest": "fe6a7bff51f7f373c1b35a967cbaca7617df2635cfc2370681763ef6e7876dca"
+          },
+          "match": true
+        },
+        {
+          "label": "POST /v1/evidence/receipts status",
+          "actual": 403,
+          "expected": 403,
+          "match": true
+        },
+        {
+          "label": "POST /v1/evidence/receipts status",
+          "actual": 403,
+          "expected": 403,
+          "match": true
+        },
+        {
+          "label": "no unauthorized receipt effects",
+          "actual": [
+            5,
+            4,
+            8,
+            9
+          ],
+          "expected": [
+            5,
+            4,
+            8,
+            9
+          ],
+          "match": true
+        },
+        {
+          "label": "POST /v1/evidence/receipts status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "failed evidence blocks exact new tuple",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/evidence/receipts status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "revoked exact receipt blocks new tuple",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "unrelated stays qualified after revocation",
+          "actual": "QUALIFIED_FOR_SCOPE",
+          "expected": "QUALIFIED_FOR_SCOPE",
+          "match": true
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-07-negative.json",
+    "sha256": "46e7cb6d46521eee8279171c8de255f2404eb22e4c83ab9a71b3a8c273ba7f27",
+    "observation": {
+      "scenario": "PA-V-07",
+      "mode": "negative",
+      "result": "EXPECTED_MISMATCH",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "UAR required projection baseline",
+          "actual": [
+            "UAR-LIFECYCLE-01"
+          ],
+          "expected": [
+            "UAR-LIFECYCLE-01"
+          ],
+          "match": true
+        },
+        {
+          "label": "UAR required projection false expected",
+          "actual": [
+            "UAR-LIFECYCLE-01"
+          ],
+          "expected": [
+            "UAR-LIFECYCLE-01",
+            "BOSS-FALLBACK-01"
+          ],
+          "match": false
+        }
+      ]
+    }
+  },
+  {
+    "file": "PA-V-07-scenario.json",
+    "sha256": "c5d0c4c0a79485dec8019a7d48c162b36c56321a46314f47f6b48d536aa18675",
+    "observation": {
+      "scenario": "PA-V-07",
+      "mode": "scenario",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "UAR required projection",
+          "actual": [
+            "UAR-LIFECYCLE-01"
+          ],
+          "expected": [
+            "UAR-LIFECYCLE-01"
+          ],
+          "match": true
+        },
+        {
+          "label": "Boss informational impact",
+          "actual": [
+            "BOSS-FALLBACK-01"
+          ],
+          "expected": [
+            "BOSS-FALLBACK-01"
+          ],
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "Boss approved projection",
+          "actual": [
+            "BOSS-FALLBACK-01"
+          ],
+          "expected": [
+            "BOSS-FALLBACK-01"
+          ],
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "contradictory intent blocked",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "POST /v1/compositions/resolve status",
+          "actual": 200,
+          "expected": 200,
+          "match": true
+        },
+        {
+          "label": "unknown capability blocked",
+          "actual": "BLOCKED",
+          "expected": "BLOCKED",
+          "match": true
+        },
+        {
+          "label": "no catalog writes",
+          "actual": {
+            "digest": "6745c4ac2fa2e2d229f8fa41ac74c847b92e4d355d60e4f24adbc38aeb39e578",
+            "revision": 1
+          },
+          "expected": {
+            "digest": "6745c4ac2fa2e2d229f8fa41ac74c847b92e4d355d60e4f24adbc38aeb39e578",
+            "revision": 1
+          },
+          "match": true
+        },
+        {
+          "label": "no effects",
+          "actual": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "expected": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "match": true
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "scenario": "PA-V-05",
+  "mode": "negative",
+  "result": "EXPECTED_MISMATCH",
+  "comparisons": [
+    {
+      "label": "GET /v1/catalog/snapshots/11 status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "owned restart snapshot digest baseline",
+      "actual": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+      "expected": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+      "match": true
+    },
+    {
+      "label": "owned restart snapshot digest false expected",
+      "actual": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+      "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+      "match": false
+    }
+  ]
+}

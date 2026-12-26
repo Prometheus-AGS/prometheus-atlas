@@ -1,0 +1,125 @@
+{
+  "scenario": "PA-V-02",
+  "mode": "scenario",
+  "result": "PASS",
+  "comparisons": [
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "clinical directed paths",
+      "actual": [
+        "bossfang consumes fhir-r4",
+        "clinical-appliance requires bossfang",
+        "clinical-appliance requires uar",
+        "fhir-r4 requires dedicated-local-postgres",
+        "uar requires local-inference"
+      ],
+      "expected": [
+        "bossfang consumes fhir-r4",
+        "clinical-appliance requires bossfang",
+        "clinical-appliance requires uar",
+        "fhir-r4 requires dedicated-local-postgres",
+        "uar requires local-inference"
+      ],
+      "match": true
+    },
+    {
+      "label": "clinical limited candidate",
+      "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+      "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+      "match": true
+    },
+    {
+      "label": "all selected paths persisted",
+      "actual": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "identity exact observed receipt",
+      "actual": [
+        "alpha/e4-positive"
+      ],
+      "expected": [
+        "alpha/e4-positive"
+      ],
+      "match": true
+    },
+    {
+      "label": "identity not production proof",
+      "actual": "CANDIDATE_NEEDS_QUALIFICATION",
+      "expected": "CANDIDATE_NEEDS_QUALIFICATION",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "FRF exact negative tuple",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "cycle blocked",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "9-hop limit",
+      "actual": "LIMIT_EXCEEDED",
+      "expected": "LIMIT_EXCEEDED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "version mismatch",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    },
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "placement conflict",
+      "actual": "BLOCKED",
+      "expected": "BLOCKED",
+      "match": true
+    }
+  ]
+}

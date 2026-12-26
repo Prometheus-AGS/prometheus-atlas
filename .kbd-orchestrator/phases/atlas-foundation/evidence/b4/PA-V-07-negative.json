@@ -1,0 +1,34 @@
+{
+  "scenario": "PA-V-07",
+  "mode": "negative",
+  "result": "EXPECTED_MISMATCH",
+  "comparisons": [
+    {
+      "label": "POST /v1/compositions/resolve status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "UAR required projection baseline",
+      "actual": [
+        "UAR-LIFECYCLE-01"
+      ],
+      "expected": [
+        "UAR-LIFECYCLE-01"
+      ],
+      "match": true
+    },
+    {
+      "label": "UAR required projection false expected",
+      "actual": [
+        "UAR-LIFECYCLE-01"
+      ],
+      "expected": [
+        "UAR-LIFECYCLE-01",
+        "BOSS-FALLBACK-01"
+      ],
+      "match": false
+    }
+  ]
+}

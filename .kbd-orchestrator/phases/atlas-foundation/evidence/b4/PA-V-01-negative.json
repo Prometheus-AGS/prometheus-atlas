@@ -1,0 +1,67 @@
+{
+  "scenario": "PA-V-01",
+  "mode": "negative",
+  "result": "EXPECTED_MISMATCH",
+  "comparisons": [
+    {
+      "label": "POST /v1/discovery status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "MCP no error",
+      "actual": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "label": "REST/MCP discovery parity",
+      "actual": [
+        {
+          "claim": "documented-candidate",
+          "id": "alpha/fhir-r4@design-0.1",
+          "reasons": [
+            "documented capability match at bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+            "Independent qualification of this exact tuple, environment and fixture is not established"
+          ],
+          "status": "CANDIDATE_NEEDS_QUALIFICATION",
+          "version": "design-0.1"
+        }
+      ],
+      "expected": [
+        {
+          "id": "alpha/fhir-r4@design-0.1",
+          "claim": "documented-candidate",
+          "version": "design-0.1",
+          "reasons": [
+            "documented capability match at bf08c69d5991b18335124ecfcecfc2106bac09db342b105e5444097868b31d4c",
+            "Independent qualification of this exact tuple, environment and fixture is not established"
+          ],
+          "status": "CANDIDATE_NEEDS_QUALIFICATION"
+        }
+      ],
+      "match": true
+    },
+    {
+      "label": "actual allowed IDs baseline",
+      "actual": [
+        "alpha/fhir-r4@design-0.1"
+      ],
+      "expected": [
+        "alpha/fhir-r4@design-0.1"
+      ],
+      "match": true
+    },
+    {
+      "label": "actual allowed IDs false expected",
+      "actual": [
+        "alpha/fhir-r4@design-0.1"
+      ],
+      "expected": [
+        "beta/private-records@1"
+      ],
+      "match": false
+    }
+  ]
+}

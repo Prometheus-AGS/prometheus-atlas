@@ -1,0 +1,259 @@
+{
+  "scenario": "PA-V-05",
+  "mode": "scenario",
+  "result": "PASS",
+  "comparisons": [
+    {
+      "label": "owned database head",
+      "actual": 11,
+      "expected": 11,
+      "match": true
+    },
+    {
+      "label": "GET /v1/components/manage/demo-component@1.0.0 status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "MCP get error",
+      "actual": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "label": "REST/MCP node parity",
+      "actual": {
+        "aliases": [],
+        "capabilities": [
+          "demo"
+        ],
+        "claim": "documented-candidate",
+        "constraints": {
+          "placement": "local"
+        },
+        "deployment_status": null,
+        "id": "manage/demo-component@1.0.0",
+        "inputs": [],
+        "kind": "component",
+        "license": "MIT",
+        "name": "demo-component",
+        "outputs": [],
+        "owner": null,
+        "source": {
+          "relative_path": "fixture.txt",
+          "repository": "fixture",
+          "revision": "synthetic-1",
+          "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+        },
+        "stable_id": "manage/demo-component",
+        "tenant": "manage",
+        "version": "1.0.0"
+      },
+      "expected": {
+        "id": "manage/demo-component@1.0.0",
+        "stable_id": "manage/demo-component",
+        "tenant": "manage",
+        "kind": "component",
+        "name": "demo-component",
+        "version": "1.0.0",
+        "claim": "documented-candidate",
+        "source": {
+          "repository": "fixture",
+          "revision": "synthetic-1",
+          "relative_path": "fixture.txt",
+          "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+        },
+        "aliases": [],
+        "capabilities": [
+          "demo"
+        ],
+        "constraints": {
+          "placement": "local"
+        },
+        "license": "MIT",
+        "owner": null,
+        "inputs": [],
+        "outputs": [],
+        "deployment_status": null
+      },
+      "match": true
+    },
+    {
+      "label": "resource parity",
+      "actual": {
+        "id": "manage/demo-component@1.0.0",
+        "stable_id": "manage/demo-component",
+        "tenant": "manage",
+        "kind": "component",
+        "name": "demo-component",
+        "version": "1.0.0",
+        "claim": "documented-candidate",
+        "source": {
+          "repository": "fixture",
+          "revision": "synthetic-1",
+          "relative_path": "fixture.txt",
+          "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+        },
+        "aliases": [],
+        "capabilities": [
+          "demo"
+        ],
+        "constraints": {
+          "placement": "local"
+        },
+        "license": "MIT",
+        "owner": null,
+        "inputs": [],
+        "outputs": [],
+        "deployment_status": null
+      },
+      "expected": {
+        "id": "manage/demo-component@1.0.0",
+        "stable_id": "manage/demo-component",
+        "tenant": "manage",
+        "kind": "component",
+        "name": "demo-component",
+        "version": "1.0.0",
+        "claim": "documented-candidate",
+        "source": {
+          "repository": "fixture",
+          "revision": "synthetic-1",
+          "relative_path": "fixture.txt",
+          "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+        },
+        "aliases": [],
+        "capabilities": [
+          "demo"
+        ],
+        "constraints": {
+          "placement": "local"
+        },
+        "license": "MIT",
+        "owner": null,
+        "inputs": [],
+        "outputs": [],
+        "deployment_status": null
+      },
+      "match": true
+    },
+    {
+      "label": "independent readback after actual restart",
+      "actual": {
+        "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+        "revision": 11
+      },
+      "expected": {
+        "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+        "revision": 11
+      },
+      "match": true
+    },
+    {
+      "label": "GET /v1/components/manage/demo-component@1.0.0 status",
+      "actual": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "label": "prior snapshot retained",
+      "actual": {
+        "id": "manage/demo-component@1.0.0",
+        "stable_id": "manage/demo-component",
+        "tenant": "manage",
+        "kind": "component",
+        "name": "demo-component",
+        "version": "1.0.0",
+        "claim": "documented-candidate",
+        "source": {
+          "repository": "fixture",
+          "revision": "synthetic-1",
+          "relative_path": "fixture.txt",
+          "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+        },
+        "aliases": [],
+        "capabilities": [
+          "demo"
+        ],
+        "constraints": {
+          "placement": "local"
+        },
+        "license": "MIT",
+        "owner": null,
+        "inputs": [],
+        "outputs": [],
+        "deployment_status": null
+      },
+      "expected": {
+        "id": "manage/demo-component@1.0.0",
+        "stable_id": "manage/demo-component",
+        "tenant": "manage",
+        "kind": "component",
+        "name": "demo-component",
+        "version": "1.0.0",
+        "claim": "documented-candidate",
+        "source": {
+          "repository": "fixture",
+          "revision": "synthetic-1",
+          "relative_path": "fixture.txt",
+          "sha256": "4434bd92a6516758ef31806f1f66745e8d1bc94291cdd1572d8730e56e36bc4d"
+        },
+        "aliases": [],
+        "capabilities": [
+          "demo"
+        ],
+        "constraints": {
+          "placement": "local"
+        },
+        "license": "MIT",
+        "owner": null,
+        "inputs": [],
+        "outputs": [],
+        "deployment_status": null
+      },
+      "match": true
+    },
+    {
+      "label": "GET /v1/components status",
+      "actual": 401,
+      "expected": 401,
+      "match": true
+    },
+    {
+      "label": "foreign MCP denied",
+      "actual": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "label": "no existence leak",
+      "actual": "NOT_FOUND",
+      "expected": "NOT_FOUND",
+      "match": true
+    },
+    {
+      "label": "GET /healthz status",
+      "actual": 503,
+      "expected": 503,
+      "match": true
+    },
+    {
+      "label": "GET /v1/components status",
+      "actual": 503,
+      "expected": 503,
+      "match": true
+    },
+    {
+      "label": "post recovery head",
+      "actual": {
+        "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+        "revision": 11
+      },
+      "expected": {
+        "digest": "1ab9e627be442960d2110cff228c56fd1fc5ab943dd2665a2554562193dce10c",
+        "revision": 11
+      },
+      "match": true
+    }
+  ]
+}

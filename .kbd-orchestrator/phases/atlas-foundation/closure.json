@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "kind": "kbd.closure-view",
+  "generatedAt": "2026-12-26T17:55:03.587Z",
+  "authority": "derived view; the canonical disposition recorded by prometheus kbd phase close is authoritative",
+  "phaseId": "atlas-foundation",
+  "contractVersion": "2",
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "evidenceDigest": "0ce725c7af0cbd7d596005a2fa4ad74f1727dfd16278cc0a88062401fbde8a69",
+  "disposition": "REFUSED_BLOCKED",
+  "reason": "control-receipt-required(record the exact item observations and close through the worklist)",
+  "states": {
+    "implementationComplete": false,
+    "behaviorAccepted": false,
+    "releaseEligible": false,
+    "releaseAuthorized": false
+  },
+  "method": {
+    "name": "VLBV",
+    "source": "project-pin",
+    "deviation": null
+  },
+  "executedBy": {
+    "harness": "Codex local orchestration + actual rmcp client + independent Surreal Viewer",
+    "version": "local candidate 574d28c and observer-only b1b3b8e",
+    "model": "Loci (local reviewer Qwen3:8b; no model inference during tests)"
+  },
+  "candidate": {
+    "status": "not-recorded",
+    "recorded": null,
+    "current": null,
+    "reason": "boundary-results.json records no candidate"
+  },
+  "venue": null,
+  "preAuthorizationArtifacts": {
+    "status": "no-authorization",
+    "authorizedAt": null,
+    "globs": [
+      "target/**",
+      ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/**"
+    ],
+    "scanned": 0,
+    "artifacts": []
+  },
+  "scenarios": [
+    {
+      "id": "PA-V-01",
+      "name": "Find known candidates without false qualification",
+      "actor": "Planning agent",
+      "usefulOutcome": "Exact candidate IDs/release/evidence status and no foreign identities",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    },
+    {
+      "id": "PA-V-02",
+      "name": "Resolve transitive constrained composition",
+      "actor": "Planning agent",
+      "usefulOutcome": "Typed edge paths and allowed platform/privacy/contract constraints; explicit incomplete/conflict/cycle/cap status",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    },
+    {
+      "id": "PA-V-03",
+      "name": "Distinguish exact qualified version and unknowns",
+      "actor": "Planning agent",
+      "usefulOutcome": "Expected version-specific evidence status and old snapshot readback",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    },
+    {
+      "id": "PA-V-04",
+      "name": "Mutate catalog correctly and exactly once",
+      "actor": "Catalog owner",
+      "usefulOutcome": "Expected committed revision/receipt, stored typed nodes and endpoints, exactly one receipt after replay, no effect for conflicts",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    },
+    {
+      "id": "PA-V-05",
+      "name": "Preserve HTTP and MCP facts over owned restart",
+      "actor": "REST and MCP consumers",
+      "usefulOutcome": "Same scoped snapshot/evidence and durable state before/after restart",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    },
+    {
+      "id": "PA-V-06",
+      "name": "Retain receipt scope and invalidate only affected tuple",
+      "actor": "Verifier operator",
+      "usefulOutcome": "Expected proof exact tuple/environment/fixture, prior receipt readback, affected status stale/unrelated unchanged",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    },
+    {
+      "id": "PA-V-07",
+      "name": "Avoid inventing obligations or hidden gaps",
+      "actor": "Planning agent",
+      "usefulOutcome": "Expected distinct UAR/Boss scope reports, typed blocked result plus unchanged KBD index and store head",
+      "mandatory": true,
+      "verdict": "PASS",
+      "currentCandidateVerdict": "PASS",
+      "evidenceRefs": null,
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ]
+    }
+  ]
+}
