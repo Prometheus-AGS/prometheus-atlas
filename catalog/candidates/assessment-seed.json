@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "atlas-candidate-seed/0.1",
+  "generatedAt": "2026-12-26T12:22:43.349917+00:00",
+  "scope": "curated initial local references; not comprehensive global catalog",
+  "components": [
+    {
+      "componentId": "prometheus-knowledge",
+      "kind": "library-service",
+      "capabilities": [
+        "scoped immutable knowledge snapshots",
+        "learning queue and receipt reconciliation"
+      ],
+      "repositorySlug": "prometheus-knowledge",
+      "revision": "2a2ac382750d5e3cc619164195d97c9af7ffb125",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "d14126823ac97fb60b6918b2317f18ba0dd606103f6f6292b6d656b234b12222",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "surreal-memory-server",
+      "kind": "library-service",
+      "capabilities": [
+        "scoped memory REST/MCP",
+        "graph and hybrid retrieval"
+      ],
+      "repositorySlug": "surreal-memory-server",
+      "revision": "fcaa8970571de6749b4d6d012c5cbb8ff988ff80",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "d3f24f53aef48b190303f7467a51e35f87c5bc948995d5e63646805fe66e74bb",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "universal-agent-runtime",
+      "kind": "runtime",
+      "capabilities": [
+        "governed agent execution",
+        "model routing",
+        "typed streaming"
+      ],
+      "repositorySlug": "universal-agent-runtime",
+      "revision": "06c7a0e5083039d43e079e8719ebb05f1b8952ee",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "7d7f1a68fcf62f1d2d8753629f8258f65dfb041dcca82cd2d155fd784ae58895",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "prometheus-throughline",
+      "kind": "skill-tool",
+      "capabilities": [
+        "Origin Story",
+        "Outcome Story",
+        "reviewable handoff"
+      ],
+      "repositorySlug": "prometheus-throughline",
+      "revision": "8f0e811548d441ec3558404d4c0f9266e01d9b11",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "0e7ab0463b50bbfaacfa9a3c489d6e1a6fe61d416c40f7e2d82daa8484c48c40",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "flint-forge",
+      "kind": "data-service",
+      "capabilities": [
+        "structured APIs",
+        "PostgreSQL-backed edge compute"
+      ],
+      "repositorySlug": "flint-forge",
+      "revision": "ce1efd189bcb520242acd530848e3b920d1036cd",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "15d371fd336ef42f1d0e6d9c322ea81086ad1721818bdd105647972ff69ed7ad",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "flint-gate",
+      "kind": "gateway",
+      "capabilities": [
+        "authentication proxy",
+        "streaming workload gateway"
+      ],
+      "repositorySlug": "flint-gate",
+      "revision": "13c1ce3204f381ea1b1805efb4df96e06c2e41b2",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "2205edac6ecdba174ff46d31bc710bddd9742f321bb4c6e614efe0622c74f2eb",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "flint-realtime-fabric",
+      "kind": "service",
+      "capabilities": [
+        "durable event spine",
+        "multiplexed client socket"
+      ],
+      "repositorySlug": "flint-realtime-fabric",
+      "revision": "f072c6ff31d1dfd5c4ccd3da6756252ed76b99b7",
+      "sourceArtifact": "README.md",
+      "sourceSha256": "ed27e96c8bf18485237534bfc5efafc5d8dcb81cb5282e57c10708d2d08dcaa1",
+      "workingTreeDocumentMatchesRevision": false,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "prometheus-skill-pack",
+      "kind": "skill-pack",
+      "capabilities": [
+        "KBD VLBV process",
+        "deterministic capability planning projection"
+      ],
+      "repositorySlug": "prometheus-skill-pack",
+      "revision": "649abc2e42b5b651fae6f3ccd697d758a2d66ac4",
+      "sourceArtifact": "site/docs/kbd/factory-capability-planning.md",
+      "sourceSha256": "f83ea49b93419430d243c02adafb459a3d5d10063425535a7d4901d324af82b1",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    },
+    {
+      "componentId": "know-craft",
+      "kind": "product-design",
+      "capabilities": [
+        "factory planning and orchestration design"
+      ],
+      "repositorySlug": "know-craft",
+      "revision": "12c1200da179f023558e4bf961594536d495bd72",
+      "sourceArtifact": "docs/architecture/project-map.md",
+      "sourceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "workingTreeDocumentMatchesRevision": true,
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "deploymentStatus": "unknown",
+      "evidenceClass": "committed-document-reference",
+      "notes": "Source document claim only; inspect implementation and exact independent qualification before recommendation."
+    }
+  ],
+  "relationships": [
+    {
+      "sourceComponent": "flint-forge",
+      "relationship": "depends-on",
+      "targetComponent": "flint-gate",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "flint-forge",
+      "evidenceArtifact": "README.md",
+      "evidenceRevision": "ce1efd189bcb520242acd530848e3b920d1036cd",
+      "evidenceSha256": "15d371fd336ef42f1d0e6d9c322ea81086ad1721818bdd105647972ff69ed7ad",
+      "reason": "README describes Forge behind Gate for ingress/auth."
+    },
+    {
+      "sourceComponent": "flint-forge",
+      "relationship": "depends-on",
+      "targetComponent": "flint-realtime-fabric",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "flint-forge",
+      "evidenceArtifact": "README.md",
+      "evidenceRevision": "ce1efd189bcb520242acd530848e3b920d1036cd",
+      "evidenceSha256": "15d371fd336ef42f1d0e6d9c322ea81086ad1721818bdd105647972ff69ed7ad",
+      "reason": "README describes Forge consuming FRF."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "prometheus-throughline",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map assigns story, intent and outcome to Throughline."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "universal-agent-runtime",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map assigns governed agent work to UAR."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "surreal-memory-server",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map assigns scoped knowledge to Memory Server."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "flint-realtime-fabric",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map assigns realtime events to FRF."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "flint-forge",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map assigns structured storage/APIs to Forge."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "flint-gate",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map assigns access to Gate."
+    },
+    {
+      "sourceComponent": "know-craft",
+      "relationship": "intended-integration",
+      "targetComponent": "prometheus-skill-pack",
+      "claimStatus": "documented-candidate",
+      "qualificationStatus": "unknown",
+      "evidenceComponent": "know-craft",
+      "evidenceArtifact": "docs/architecture/project-map.md",
+      "evidenceRevision": "12c1200da179f023558e4bf961594536d495bd72",
+      "evidenceSha256": "48f9aca64fbd551014b8af021be6f51c38d5798c463076d0b4bdf77216afb701",
+      "reason": "Project map associates Full/Mini KBD/VLBV with scoped contracts and evidence."
+    }
+  ]
+}

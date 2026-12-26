@@ -1,0 +1,15 @@
+/target/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.surql.gz
+/data/
+/private-receipts/
+
+# prometheus-context-bootstrap
+.prometheus/.writer.lock
+.prometheus/.review-pending
+.claude/settings.json.bak.*

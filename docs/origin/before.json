@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "before",
+  "storyId": "PA-OS-001",
+  "revision": "v0.1-atlas-origin-draft",
+  "title": "Prometheus Atlas: plan an application using proven technology",
+  "owner": "Travis James",
+  "intentReview": "draft",
+  "fixtureClass": "real",
+  "narrative": {
+    "current": "When an agent plans a complex application, it has to rediscover our many projects, libraries and existing integration decisions. Document-only search cannot establish transitive compatibility, precise release state or provenance. The operator requested a planning service that knows our ecosystem.",
+    "target": "An authorized planner uses a Rust REST/MCP service with SurrealDB 4.1.5 graph to discover, traverse and compose reusable technology. Assess contributes versioned metadata; Plan selects architectures and records explicit gaps and evidence. The planner does not execute or certify its own recommendation.",
+    "alternatives": "If existing capability is unavailable, incompatible, not verified or planned rather than released, explain the constraint and propose a qualified alternative or explicit build/qualification task.",
+    "customerValue": "Describe the wanted application and get a correct, inspectable architecture faster without needing to know every existing technology.",
+    "builderValue": "Reuse tested technology and avoid redundant builds, incompatible dependency choices, missing integrations and misleading release claims. Measure improvement over comparable planning without the graph."
+  },
+  "scope": {
+    "start": "An authorized planner provides an intended application outcome and applicable constraints; an authorized catalog maintainer registers metadata from source inspection.",
+    "end": "A version-pinned composition or explicit blocked result is returned with relationship paths and evidence refs; independent real REST/MCP/SurrealDB qualification proves the boundaries.",
+    "excluded": [
+      "Automatic deployment or arbitrary execution",
+      "Paid inference",
+      "Live production credentials or cross-tenant source reads",
+      "Replacing existing KBD or Verify authority",
+      "Treating documentation as proof"
+    ],
+    "constraints": [
+      "Rust REST and MCP",
+      "SurrealDB server and SDK 4.1.5",
+      "KBD assess/analyze/spec/plan/execute/reflect and VLBV",
+      "Source read only, versioned provenance and scoped access",
+      "No production resources or external sharing in first qualification"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "reported",
+      "description": "Travis requested a planning-time tool to select and combine existing libraries/projects from a single prompt, then explicitly requested Rust REST and MCP, SurrealDB 4.1.5, KBD assessment and planning metadata.",
+      "ref": "request 2026-12-26"
+    },
+    {
+      "kind": "reference",
+      "description": "Curated initial candidate metadata and relation claims from immutable local source documents.",
+      "ref": "catalog/candidates/assessment-seed.json"
+    },
+    {
+      "kind": "reference",
+      "description": "Initial assessment; existing KBD capability planner and KnowCraft project map.",
+      "ref": ".kbd-orchestrator/phases/atlas-foundation/assessment.md"
+    },
+    {
+      "kind": "missing",
+      "description": "No Atlas service, exact compatibility evidence or baseline timing exists; real release verification is not established."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "PA-S01",
+      "title": "Discover reusable capabilities",
+      "mustProve": true,
+      "actor": "Authorized planning agent",
+      "trigger": "Prompt requests unfamiliar combination",
+      "promise": "Return scoped versioned component candidates with reasons and source evidence",
+      "recovery": "Unverified candidates explicitly labeled; report missing capability",
+      "owner": "Atlas catalog service",
+      "scenarios": [
+        {
+          "id": "PA-V01",
+          "requirementId": "PA-R-DISCOVERY",
+          "conditions": "Seed known and false candidates; configure authorized planner scope",
+          "action": "Find components for user goal via MCP",
+          "observable": "Stable candidate IDs, version, status, evidence; no false qualification",
+          "oracle": "Compare API response to independently loaded known fixture and persisted graph",
+          "disproof": "Invented component or hidden private record or asserted proof absent",
+          "evidence": "MCP transcript, exact versioned graph snapshot and independent readback",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    },
+    {
+      "id": "PA-S02",
+      "title": "Traverse a composition across dependencies",
+      "mustProve": true,
+      "actor": "Authorized planning agent",
+      "trigger": "Goal requires multiple owned components",
+      "promise": "Return transitive graph paths with compatible versions, platform, and constraints",
+      "recovery": "Return conflict/gap and alternatives; no side effects",
+      "owner": "Atlas composition service",
+      "scenarios": [
+        {
+          "id": "PA-V02",
+          "requirementId": "PA-R-COMPOSE",
+          "conditions": "Multi-hop graph fixture, compatible and conflicting versions, missing edge, a cycle",
+          "action": "Request practice-local composition using real MCP entry point",
+          "observable": "Correct explicit transitive dependency chain and conflict/gap state; bounded traversal",
+          "oracle": "Independent deterministic reference graph expectation and persisted edge readback",
+          "disproof": "Flat similarity result conceals conflict or unknown edge, unbounded traversal or wrong version",
+          "evidence": "MCP result, REST counterpart and independent DB path readback",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    },
+    {
+      "id": "PA-S03",
+      "title": "Separate documented and qualified releases",
+      "mustProve": true,
+      "actor": "Authorized planner",
+      "trigger": "A source document mentions a newer planned version",
+      "promise": "Treat planned and documented claim as unqualified; choose eligible released version only if supported",
+      "recovery": "Disclose no qualified match and proposed work",
+      "owner": "Atlas evidence service",
+      "scenarios": [
+        {
+          "id": "PA-V03",
+          "requirementId": "PA-R-QUALIFICATION",
+          "conditions": "Two versions, one matching exact valid receipt and one proposed or stale",
+          "action": "Query recommendations; update version without new receipt",
+          "observable": "Only evidence-bound version can be labeled qualified",
+          "oracle": "Independent digest, version and receipt verification",
+          "disproof": "Stale receipt upgrades different release or composite",
+          "evidence": "Recorded result and independent evidence/hash checks",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    },
+    {
+      "id": "PA-S04",
+      "title": "Manage catalog safely",
+      "mustProve": true,
+      "actor": "Catalog maintainer",
+      "trigger": "Assessment discovers a component or plan changes metadata",
+      "promise": "Create versioned validated component and typed relation, preserve provenance and revision",
+      "recovery": "Reject unauthorized mutation, dangling relation or stale revision",
+      "owner": "Atlas REST service",
+      "scenarios": [
+        {
+          "id": "PA-V04",
+          "requirementId": "PA-R-CRUD",
+          "conditions": "Two actor scopes; authorized new manifest; stale update; invalid edge",
+          "action": "Create/read, update and attempt stale/cross-scope writes through REST",
+          "observable": "Independent persisted record and edge match authorized request; all negative attempts cause no effects",
+          "oracle": "Database row/edge revision readback and audit receipts",
+          "disproof": "Unauthorized write, lost update, duplicate or forged provenance",
+          "evidence": "REST traces and DB readback",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    },
+    {
+      "id": "PA-S05",
+      "title": "Use both planning interfaces",
+      "mustProve": true,
+      "actor": "Codex/Claude or KnowCraft planner",
+      "trigger": "Requests same graph snapshot through REST and MCP",
+      "promise": "Same facts, graph traversal results and proof refs; access checked",
+      "recovery": "Return typed denial or explicit not found without leaking restricted IDs",
+      "owner": "Atlas service boundary",
+      "scenarios": [
+        {
+          "id": "PA-V05",
+          "requirementId": "PA-R-PARITY",
+          "conditions": "One shared graph, ACL, same snapshot, valid and restricted graph",
+          "action": "Query REST and MCP; repeat after service restart",
+          "observable": "Same authorized canonical factual result; restart retains snapshot",
+          "oracle": "Compare canonical response and independent graph query after restart",
+          "disproof": "Different data for same snapshot or cross-scope edge disclosure",
+          "evidence": "REST/MCP transcripts, service/database version receipts",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    },
+    {
+      "id": "PA-S06",
+      "title": "Learn successful composition without stale proof",
+      "mustProve": true,
+      "actor": "Verification operator",
+      "trigger": "An actual composition qualifies then a dependency changes",
+      "promise": "Record exact receipt and invalidate stale matching claim; distinguish item and composition proof",
+      "recovery": "Reject failed/synthetic/mismatched receipt as production qualification",
+      "owner": "Atlas receipt registration",
+      "scenarios": [
+        {
+          "id": "PA-V06",
+          "requirementId": "PA-R-EVIDENCE",
+          "conditions": "Fixture receipt with exact version set and known mismatch/stale/failed variants",
+          "action": "Register valid scoped receipt then change component; try mismatched receipt",
+          "observable": "Correct qualified scope and explicit stale status; no fabricated production claim",
+          "oracle": "Compare evidence class and version/digest with independent fixture source",
+          "disproof": "Different or failed scope appears certified",
+          "evidence": "Receipt provenance and post-change readback",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    },
+    {
+      "id": "PA-S07",
+      "title": "Recognize unsatisfied constraints",
+      "mustProve": true,
+      "actor": "Planning agent",
+      "trigger": "User requests incompatible capabilities or integration absent",
+      "promise": "Return blocked/gap with reasons and alternative candidates",
+      "recovery": "No execution, provisioning, paid inference or forced reuse",
+      "owner": "Atlas planner",
+      "scenarios": [
+        {
+          "id": "PA-V07",
+          "requirementId": "PA-R-FAIL-CLOSED",
+          "conditions": "Contradictory requirements, incompatible platform and unknown license or edge",
+          "action": "Invoke composition query and examine blocked response",
+          "observable": "Actionable blocker with candidate evidence and no external effects",
+          "oracle": "Independent known contradiction fixture; absence of writes/network effects",
+          "disproof": "Claims ready despite hard contradiction or makes external change",
+          "evidence": "Planner output and independent known expected outcome",
+          "verifier": "Independent reviewer using actual service entry points and separately observed graph/receipt"
+        }
+      ]
+    }
+  ],
+  "gaps": [],
+  "prototype": {
+    "sceneIds": [
+      "PA-S01",
+      "PA-S02",
+      "PA-S03",
+      "PA-S04",
+      "PA-S05",
+      "PA-S06",
+      "PA-S07"
+    ],
+    "question": "Can the planner identify a valid dependency path versus a plausible but invalid document match?",
+    "task": "Compare a known multi-hop scenario and contradictory constraints against reference graph expectations using a synthetic prototype.",
+    "decisionRule": "Every asserted eligible component and relationship can be independently traced to a matching source snapshot and verified evidence; unknown remains unknown.",
+    "devices": "MCP/REST client and disposable local CLI",
+    "designInputs": [
+      "Throughline origin draft",
+      "Existing KnowCraft and KBD planning contracts",
+      "SurrealDB 4.1.5"
+    ],
+    "simulationBoundary": "Synthetic reference graph is not an actual deployment or a product performance/production qualification claim."
+  }
+}
