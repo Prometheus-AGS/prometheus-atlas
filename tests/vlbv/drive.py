@@ -77,8 +77,14 @@ def api(s,tenant,path,method="GET",data=None,role="reader",expected=200):
 def sql(s, statement, admin=False):
     user,password=("root",s["root_pw"]) if admin else ("viewer",s["viewer_pw"])
     h={"Authorization":"Basic "+base64.b64encode((user+":"+password).encode()).decode(),"Surreal-NS":"atlas_fixture","Surreal-DB":"atlas_fixture","Content-Type":"text/plain"}
+    # HTTP Basic authentication defaults to root. Explicitly locate the database-scoped Viewer identity,
+    # independently of the namespace/database against which the query executes.
+    if not admin:
+        h.update({"Surreal-Auth-NS":"atlas_fixture","Surreal-Auth-DB":"atlas_fixture"})
     code,result=request(s["db_url"]+"/sql","POST",statement.encode(),h)
     if code!=200 or not isinstance(result,list) or any(row.get("status")!="OK" for row in result):
+        statuses=[row.get("status","unknown") for row in result if isinstance(row,dict)] if isinstance(result,list) else []
+        OBS.append({"observer_error":{"http_status":code,"statement_statuses":statuses,"role":"owner-setup" if admin else "database-viewer"}})
         raise RuntimeError("independent DB command failed")
     return [row["result"] for row in result]
 
