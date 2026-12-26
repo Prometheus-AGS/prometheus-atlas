@@ -1,0 +1,29 @@
+{
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "candidateCommit": "b097e587e2bb10a7e22ab9a985525ffef779010e",
+  "startedAt": 1798304714.545443,
+  "commands": [
+    {
+      "id": "atlas-check",
+      "argv": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--locked"
+      ],
+      "elapsedSeconds": 462.08,
+      "exit": 101,
+      "expected": 0,
+      "logSha256": "49157eb11528853ebb1b7cbea4490bec39c0c871d547446965bfb18207725ac0",
+      "verdict": "FAIL",
+      "reason": null
+    }
+  ],
+  "peakRssKiB": 1056544,
+  "peakDiskKiB": 4,
+  "peakCpuPercent": 353.5,
+  "verdict": "FAIL",
+  "cleanupExit": "NOT_EXERCISED-before-start",
+  "elapsedSeconds": 462.15,
+  "observationsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

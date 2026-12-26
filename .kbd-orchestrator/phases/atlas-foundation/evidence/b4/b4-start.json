@@ -1,0 +1,10 @@
+{
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "candidateCommit": "b097e587e2bb10a7e22ab9a985525ffef779010e",
+  "startedAt": 1798304714.545443,
+  "commands": [],
+  "peakRssKiB": 0,
+  "peakDiskKiB": 0,
+  "peakCpuPercent": 0,
+  "verdict": "BLOCKED"
+}
