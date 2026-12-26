@@ -1,0 +1,14 @@
+{
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "candidateCommit": "447b170278f85786206687f70221f9542fe46f56",
+  "startedAt": 1798305647.820341,
+  "commands": [],
+  "peakRssKiB": 0,
+  "peakDiskKiB": 0,
+  "peakCpuPercent": 0,
+  "verdict": "BLOCKED",
+  "attempt": "B5-replay-of-B4",
+  "priorReceiptSha256": "84d88e8feeb052c2ae0516028dc94cd03b7ec1aca720855bd82c9c2151a5f60d",
+  "targetDirectory": "/Volumes/T7/Projects/prometheus/prometheus-atlas/target",
+  "buildDirectory": "/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d"
+}

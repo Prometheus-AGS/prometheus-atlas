@@ -1,0 +1,67 @@
+{
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "candidateCommit": "447b170278f85786206687f70221f9542fe46f56",
+  "startedAt": 1798305647.820341,
+  "commands": [
+    {
+      "id": "atlas-check",
+      "argv": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--locked"
+      ],
+      "elapsedSeconds": 17.66,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "474be4f0a1c40e2e5f3dfe85c64be16272737f53767c4aad3d1ad3413bb0e4ce",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "atlas-build",
+      "argv": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--locked"
+      ],
+      "elapsedSeconds": 560.78,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "e833dfc8797960a05f4f433e84ef647e96008a63c7f35f4c5e1636b9e1657c4a",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "atlas-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsedSeconds": 4.46,
+      "exit": 101,
+      "expected": 0,
+      "logSha256": "9ee0ad9cae11a3bc7fe789430877292125e91094a17e1fae49aef5a452139585",
+      "verdict": "FAIL",
+      "reason": null
+    }
+  ],
+  "peakRssKiB": 578288,
+  "peakDiskKiB": 1023740,
+  "peakCpuPercent": 129.5,
+  "verdict": "FAIL",
+  "attempt": "B5-replay-of-B4",
+  "priorReceiptSha256": "84d88e8feeb052c2ae0516028dc94cd03b7ec1aca720855bd82c9c2151a5f60d",
+  "targetDirectory": "/Volumes/T7/Projects/prometheus/prometheus-atlas/target",
+  "buildDirectory": "/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d",
+  "cleanupExit": "NOT_EXERCISED-before-start",
+  "elapsedSeconds": 582.93,
+  "observationsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}
