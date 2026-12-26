@@ -1,0 +1,19 @@
+schema_version: 1
+sources:
+  - path: ../docs/public
+    classification: public
+    note: Reviewed synthetic examples and technical synthesis only.
+  - path: ../docs/origin
+    classification: private-synthesis-only
+  - path: ../docs/assessment
+    classification: private-synthesis-only
+  - path: ../docs/specification
+    classification: private-synthesis-only
+  - path: ../docs/operation.md
+    classification: private-synthesis-only
+  - path: ../.kbd-orchestrator
+    classification: excluded
+  - path: ../.prometheus
+    classification: excluded
+  - path: ../catalog
+    classification: private-synthesis-only
