@@ -1,2 +1,4 @@
 # Atlas engineering decisions
 2026-12-26 — user-selected Rust REST+MCP and exact SurrealDB 4.1.5 retained; no stack contest. Reuse SDK/transport patterns, build typed graph and constrained composition domain. Evidence references not closure authority. Internal fixed domain service only; exact BSL license constraints recorded. Current documents and cached exact source reviewed; runtime verification at B4. Proven global packs or other repositories unchanged. Data and candidate claims are not deployed proof.
+
+2026-12-26 — lockfile resolution exposed candidate Tokio 1.50.0 incompatible with exact SurrealDB 4.1.5 manifest (^1.53.3). Preserve first resolver failure; select cached minimum compatible Tokio 1.53.3. This is a mechanical adjustment to an explicitly candidate implementation pin, not a change to approved DB version, OpenSpec requirements, contract, permissions or acceptance. No compilation run.

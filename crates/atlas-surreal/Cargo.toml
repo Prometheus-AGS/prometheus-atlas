@@ -1,0 +1,15 @@
+[package]
+name = "atlas-surreal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+atlas-domain.workspace = true
+atlas-application.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+surrealdb.workspace = true
+surrealdb-types.workspace = true
+async-trait.workspace = true

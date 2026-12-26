@@ -1,12 +1,21 @@
 # Prometheus Atlas
 
-An evidence-backed capability and composition registry for agentic application planning. Rust REST and MCP surfaces over a SurrealDB **4.1.5** knowledge graph, built using Prometheus KBD, Throughline and VLBV/BDD.
+Atlas helps an agent assembling an application discover the capabilities we already have, along with their exact versions, constraints and evidence. It is a **planning aid, not an execution authority**.
 
-**Status:** new project; assessment and specifications in progress. No runtime, release or verified capability is claimed yet.
+> Foundation candidate. Rust implementation and local qualification are separate. No production release, infrastructure provisioning, customer-data access, deployment proof, or certification is implied.
 
-The goal is to turn an intended outcome into a version-pinned, evidence-linked architecture of reusable libraries, tools, services, skills and deployment components. Atlas distinguishes known, proposed and qualified capabilities; it does not infer availability or compatibility from documentation alone.
+## Why Atlas
 
-- [Origin Story](docs/origin/ORIGIN-STORY.md)
-- [Project rules](AGENTS.md)
+A library search can return an appealing package without seeing the prerequisite runtime, protocol, version conflict, deployment boundary or missing qualification. Atlas preserves those relationships in a versioned SurrealDB graph. The same scoped graph supports deterministic composition through a Rust REST API and a private MCP interface. Throughline defines the desired outcome; Prometheus/KBD and KnowCraft decide work and acceptance. Atlas suggests candidate selections and evidence; it cannot expand scope or close work.
 
-The first intended consumer is KnowCraft; future consumers include Codex, Claude Code, UAR and other MCP clients. Atlas remains independently callable.
+See [Origin Story](docs/origin/ORIGIN-STORY.md), [specification](docs/specification/ATLAS-SPEC-CANDIDATE.md), [approved plan](.kbd-orchestrator/phases/atlas-foundation/plan.md), and [local operator runbook](docs/operation.md).
+
+## Architecture
+- `atlas-domain`: typed revision identities, source provenance, constraints, evidence and immutable reports.
+- `atlas-application`: role-scoped operations, bounded directed graph resolver, evidence trust and scope-preserving planner sidecar.
+- `atlas-surreal`: exact SurrealDB 4.1.5 remote SDK, native relations, atomic CAS snapshots, immutable request receipts and graph readback.
+- `atlas-service`: Axum REST and actual rmcp streamable HTTP. The initial loopback profile uses an explicit local identity registry, not a production authorization scheme.
+
+## Status and constraints
+
+See [source assessment](.kbd-orchestrator/phases/atlas-foundation/assessment.md) and [candidate seed](catalog/candidates/assessment-seed.json). Curated committed source documents are candidate metadata, not verified runtime functionality. Unknown licensing, missing evidence, conflicting constraints and capacity limits are explicit. Plans never mutate other repositories or existing KBD authority. See [catalog operation and qualification](docs/operation.md).
