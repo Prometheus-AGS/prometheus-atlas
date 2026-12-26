@@ -1,0 +1,112 @@
+{
+  "contractDigest": "0c521ebafb98c95ba16d9f980a4b59ef4822dfaabe7098866372e8758e28595d",
+  "candidateCommit": "574d28cedfae5dacc84f36138dbfe021db4f571e",
+  "startedAt": 1798306961.1420748,
+  "commands": [
+    {
+      "id": "atlas-check",
+      "argv": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--locked"
+      ],
+      "elapsedSeconds": 4.43,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "a2bdcd325c4d666b4e966efd4f8c9e69bc2ea6ecbac4a5386070bdbfd4b1afe0",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "atlas-build",
+      "argv": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--locked"
+      ],
+      "elapsedSeconds": 11.26,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "10b9f5be0fff486116de92507a86d2ee093eea6b21c459237000b76ac27f2728",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "atlas-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsedSeconds": 2.2,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "4be65c012dd9ee20e517ae74bcfc4bd7630e79c68d4f3328a5b5217e9a669e33",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "atlas-start",
+      "argv": [
+        "bash",
+        "scripts/vlbv-atlas.sh",
+        "prepare"
+      ],
+      "elapsedSeconds": 4.38,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "8e20aeef88919c76957381308a58e6cba2226ec9fd056c36ba5ed3d8015d334d",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "atlas-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "elapsedSeconds": 4.42,
+      "exit": 0,
+      "expected": 0,
+      "logSha256": "3837c099fad17c86f3aad4097054d8128d6b70b1b8b4083a814156155f0b85a1",
+      "verdict": "PASS",
+      "reason": null
+    },
+    {
+      "id": "scenario-01",
+      "argv": [
+        "bash",
+        "scripts/vlbv-atlas.sh",
+        "scenario",
+        "PA-V-01"
+      ],
+      "elapsedSeconds": 2.21,
+      "exit": 3,
+      "expected": 0,
+      "logSha256": "72c272ac17a436f7f155e2b80f73be69358e662249643ffca712eaae4b8f1e4e",
+      "verdict": "BLOCKED",
+      "reason": null
+    }
+  ],
+  "peakRssKiB": 749376,
+  "peakDiskKiB": 1062664,
+  "peakCpuPercent": 76.80000000000001,
+  "verdict": "BLOCKED",
+  "attempt": "operator-approved-final-qualification",
+  "priorReceiptSha256": "84d88e8feeb052c2ae0516028dc94cd03b7ec1aca720855bd82c9c2151a5f60d",
+  "priorReplayReceiptSha256": "ee3928ffa06adf5549a8509a508e99119fb86bd71278ca69eb9122aa82538f28",
+  "targetDirectory": "/Volumes/T7/Projects/prometheus/prometheus-atlas/target",
+  "buildDirectory": "/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d",
+  "cleanupExit": 0,
+  "elapsedSeconds": 29.24,
+  "observationsSha256": "adc3e44ac060215ff7bac4b3117bfc541937ddd6b25adcd4c2956a9538cf66aa"
+}

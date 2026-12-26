@@ -1,0 +1,4 @@
+   Compiling atlas-application v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-application)
+   Compiling atlas-surreal v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-surreal)
+   Compiling atlas-service v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-service)
+    Finished `dev` profile [unoptimized] target(s) in 10.30s

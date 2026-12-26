@@ -1,0 +1,4 @@
+    Checking atlas-application v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-application)
+    Checking atlas-surreal v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-surreal)
+    Checking atlas-service v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-service)
+    Finished `dev` profile [unoptimized] target(s) in 3.90s

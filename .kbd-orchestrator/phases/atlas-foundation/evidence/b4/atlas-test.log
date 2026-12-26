@@ -1,0 +1,53 @@
+   Compiling atlas-surreal v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-surreal)
+   Compiling atlas-service v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-service)
+   Compiling atlas-application v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-application)
+   Compiling atlas-domain v0.1.0 (/Volumes/T7/Projects/prometheus/prometheus-atlas/crates/atlas-domain)
+    Finished `test` profile [unoptimized] target(s) in 2.15s
+     Running unittests src/lib.rs (/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d/debug/build/atlas-application/b37818270cfb52c6/out/atlas_application-b37818270cfb52c6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d/debug/build/atlas-domain/819f055ef4a8691a/out/atlas_domain-819f055ef4a8691a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests ../../tests/vlbv/atlas_oracle.rs (/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d/debug/build/atlas-service/79d367f2a4c589e1/out/atlas_oracle-79d367f2a4c589e1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d/debug/build/atlas-service/f580764344b95c21/out/prometheus_atlas-f580764344b95c21)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d/debug/build/atlas-surreal/cea088e29017819a/out/atlas_surreal-cea088e29017819a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atlas_application
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atlas_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atlas_surreal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
