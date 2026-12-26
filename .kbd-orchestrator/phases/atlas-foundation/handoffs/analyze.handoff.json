@@ -1,0 +1,13 @@
+{
+  "stage": "analyze",
+  "completedAt": "2026-12-26T16:08:55Z",
+  "outputs": [
+    "analysis.md",
+    "library-candidates.json",
+    "decision-log.md"
+  ],
+  "nextStage": "spec",
+  "summaryForNext": "Eight candidate records and source-readback hashes; adopt exact pinned Rust stack, build typed versioned graph/resolver, preserve KBD/Verify authority. Local two-round critique cap hit on reference paths; retained findings and external source hashes. BSL internal catalog scope; installed planner schema gap; no existing product implementation claimed.",
+  "skipped": false,
+  "skipReason": null
+}

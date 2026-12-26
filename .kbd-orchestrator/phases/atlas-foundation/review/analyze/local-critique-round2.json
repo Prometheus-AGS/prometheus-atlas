@@ -1,0 +1,50 @@
+{
+  "mode": "artifact",
+  "verdict": "BLOCK",
+  "judge_model": "qwen3:8b",
+  "producer_model": "unknown",
+  "isolation_mode": "rest-gateway:http://127.0.0.1:11434/v1",
+  "cross_model_check": "unverified-producer-unknown",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "file": "analysis.md",
+      "line": 0,
+      "claim": "Analysis relies on non-existent source files",
+      "evidence": "Cited_paths lists missing files: src/method/query.rs, transport/streamable_http_server/tower.rs, factory-capability-plan.mjs. These files are referenced in analysis.md's evidence but absent from the file_tree.",
+      "suggested_fix": "Verify all cited source files exist in the file_tree before finalizing analysis. Replace missing references with verifiable artifacts."
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "library-candidates.json",
+      "line": 0,
+      "claim": "Candidates lack verifiable source evidence",
+      "evidence": "Candidates like cand-001 (SurrealDB) reference src/method/query.rs and transport/streamable_http_server/tower.rs which are missing from file_tree. Constraints prohibit evidence from stale or unverifiable sources.",
+      "suggested_fix": "Update candidate evidence to reference files present in file_tree. Remove or revise candidates relying on missing source artifacts."
+    },
+    {
+      "severity": "WARNING",
+      "file": "analysis.md",
+      "line": 0,
+      "claim": "Build-required features not fully addressed",
+      "evidence": "PA-G01 requires versioned graph with immutable identities, but candidates only adapt existing services (Surreal Memory Server) rather than adopting new graph implementation. Analysis fails to demonstrate how these gaps are resolved.",
+      "suggested_fix": "Explicitly document how each build-required feature is addressed by candidates or new implementation, with verifiable source references."
+    }
+  ],
+  "judge_identity": {
+    "providerConnectionId": "local-ollama",
+    "providerId": "ollama",
+    "modelId": "qwen3:8b"
+  },
+  "checked_classes": [
+    "build-vs-adopt blind spots (checked candidates vs required features)",
+    "stale evidence (verified missing files against file_tree)",
+    "constraint violations (source-read-only, exact-db-version)",
+    "unverified candidates (missing source files for evidence)"
+  ],
+  "sycophancy_screen": {
+    "reject_cap": 2,
+    "cap_overridden": false,
+    "cap_default": 2
+  }
+}

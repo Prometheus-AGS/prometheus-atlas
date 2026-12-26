@@ -35,3 +35,46 @@ Analyze cannot be skipped. Determine if reusable Surreal Memory Server graph/con
 The existing Surreal Memory Server entity/relationship code uses name/string relations and a complete graph read; do not use its generic graph storage as the Atlas domain model. Its REST/MCP, auth and exact SDK pins are reuse candidates. `prometheus kbd projects --json` returned 228 replicas and 107 distinct project IDs; deduplicate before classifying. See `docs/assessment/reuse-analysis-draft.md`. Initial nine source documents were resolved to committed hashes; FRF's working document differed from committed bytes, making immutable versioning essential. Model configuration metadata preflight returned OK; no adversarial model call or paid inference executed. Derived method context correctly reports adopted contract missing; assessment and design remain candidate-only with no execution authority.
 
 A real composition negative is now available from the E4 synthetic local qualification: exact Gate ES256 to FRF tuple fails and its no-op Ack does not demonstrate durable delivery despite 66 separately passing local candidate operations. Positive local identity-route evidence has narrower scope. The clinical appliance example requires co-located Go FHIR and dedicated PostgreSQL, not a shared Forge service. Sanitized version-bound cases are in `catalog/candidates/cases/real-composition-evidence.json`, with private receipt hashes and no clinical/prayer records. Both benchmark arms must receive identical frozen facts. Origin Story bytes awaiting approval remain unchanged.
+
+## Operator-approved intent and scope control
+2026-12-26: operator explicitly approved PA-OS-001 v0.1 (reviewed SHA 1cca59bca2bfe78eb39492edaf4a3b8732802bc4dedb5351766b58f57aa62eb0); official Throughline confirm succeeded. No adopted contract or code authority yet. Scope noninheritance candidate fixture derived from UAR #421 is recorded in catalog/candidates/cases/scope-noninheritance.md. Late assess:before recall was invoked at actual recovery time, not claimed to have run at initial phase entry.
+
+## Recalled lessons applicable to Atlas
+- “Preserve exact source and failure evidence before validation repairs” (2026-10-05): store immutable source and receipt digests, report candidate/accepted/deployed statuses independently, and retain negative review or test artifacts.
+- “Default verification demos to agent-run with a recorded operator authorization” (2026-10-11): qualify the actual local service without consuming CTO attention until independent readback; reserve adoption/production approval for the operator.
+- “A feature operation that prints its full file list doubles as the authoritative published-set manifest” (2026-10-11): catalogue a stable source-controlled manifest and exact release receipts rather than an after-the-fact filesystem reconstruction.
+No recalled knowledge gaps were recorded. No private recall payload is copied into the catalog.
+
+## Independent source readback responding to local critique round 1
+The review packet treated paths relative to the new Atlas checkout; neither belongs there. Both were independently read at source repository `Prometheus-AGS/prometheus-skill-system` checkout `prometheus-skill-pack`, exact committed revision 649abc2e42b5. `schemas/factory-capability-planning-index.schema.json` SHA-256 4b71ca0daf18c1b0090f3f4f40db2d72039e1f123addcf14273446c5f87e795f; `shared/scripts/factory-capability-plan.mjs` SHA-256 4e237843edfb8294f5154d9713e4787c8e05730e71d10c817f8581d60a800119. Rechecked installed pack: script present, schema missing at expected flat package path. Integration export must target exact source schema; an installed distribution missing that schema cannot claim end-to-end planner integration; do not change global pack or existing planner within this phase. Atlas must not depend on a source tree path in production. This is a packaging risk, not reason to build a second planner.
+
+Exact Surreal SDK and surrealdb-types 4.1.5 cached Cargo manifests inspected; both are available locally. No Atlas code or Cargo manifest exists yet; pins are an approved requirement, not an implemented or qualified dependency. Surreal CLI 4.1.5 previously observed. Cached SDK license is BSL 1.1; internal fixed catalog functionality only, no customer database-as-a-service. License review required prior to commercial/public database functionality.
+
+Local review Qwen3 8B, on-device only, completed as a fresh-context critique; producer exact model identity unavailable and role independence checker explicitly degraded; not frontier certification. Round 1 found two relative-path evidence gaps and one exact-version warning, addressed above. Original negative report retained. No private memory body or unrelated source code included.
+
+## Unresolved review findings
+Two-round artifact review cap reached (BLOCK). Preserve the critical findings verbatim and carry forward to Analyze. Exact frontier independence remains unverified; the local model is a limited critique, not independent closure certification.
+
+```json
+{
+  "severity": "CRITICAL",
+  "file": "assessment.md",
+  "line": 22,
+  "claim": "Assessment claims Prometheus Skill Pack contains missing files without verifying their existence",
+  "evidence": "Cited paths show schemas/factory-capability-planning-index.schema.json and shared/scripts/factory-capability-plan.mjs are missing, but assessment.md states 'existing Prometheus Skill Pack source has' these files without checking their actual presence",
+  "suggested_fix": "Verify file existence in the current checkout before asserting their presence; update cited_paths to reflect accurate file status"
+}
+```
+
+```json
+{
+  "severity": "CRITICAL",
+  "file": "assessment.md",
+  "line": 58,
+  "claim": "Assessment misses required metadata verification for versioned evidence",
+  "evidence": "Goals demand versioned evidence-linked metadata, but assessment.md only mentions 'committed document hashes' without showing how metadata versioning is implemented or verified",
+  "suggested_fix": "Add specific analysis of metadata versioning mechanisms and evidence linking protocols"
+}
+```
+
+Disposition: previous readback independently confirmed the two committed files exist in the other repository; the review packet still sees them missing relative to Atlas. Do not falsely assert installed schema availability. Metadata versioning implementation does not exist in this greenfield project; this remains a build requirement, and Analyze/Spec must define snapshot identity, edge provenance and receipt binding with real B4 readback. WARNING: planner compatibility is analyzed next, not presumed.

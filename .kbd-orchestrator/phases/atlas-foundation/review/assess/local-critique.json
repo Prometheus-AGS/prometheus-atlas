@@ -1,0 +1,50 @@
+{
+  "mode": "artifact",
+  "verdict": "BLOCK",
+  "judge_model": "qwen3:8b",
+  "producer_model": "unknown",
+  "isolation_mode": "rest-gateway:http://127.0.0.1:11434/v1",
+  "cross_model_check": "unverified-producer-unknown",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "file": "assessment.md",
+      "line": 15,
+      "claim": "Missing required schema file for capability planning index",
+      "evidence": "The assessment references `schemas/factory-capability-planning-index.schema.json` as part of the Prometheus Skill Pack but it is listed as MISSING in cited_paths. This file is explicitly required for metadata planning in goals #2.",
+      "suggested_fix": "Verify existence of `schemas/factory-capability-planning-index.schema.json` in the file tree before proceeding; this file is critical for capability metadata planning"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "assessment.md",
+      "line": 22,
+      "claim": "Unverified existence of required planning script",
+      "evidence": "The assessment mentions `shared/scripts/factory-capability-plan.mjs` as part of the Prometheus Skill Pack but it is listed as MISSING in cited_paths. This file is needed for capability planning analysis per goals #2.",
+      "suggested_fix": "Confirm physical presence of `shared/scripts/factory-capability-plan.mjs` in the file tree before proceeding; this file is required for planning analysis"
+    },
+    {
+      "severity": "WARNING",
+      "file": "assessment.md",
+      "line": 34,
+      "claim": "Incomplete verification of SDK version pinning",
+      "evidence": "While the assessment notes Surreal CLI reports 4.1.5, it does not explicitly verify the Rust SDK version pinning required by constraint 'exact-db-version'. The assessment must confirm both CLI and SDK are pinned to 4.1.5.",
+      "suggested_fix": "Add explicit verification of Rust SDK version pinning to 4.1.5 as required by constraints"
+    }
+  ],
+  "judge_identity": {
+    "providerConnectionId": "local-ollama",
+    "providerId": "ollama",
+    "modelId": "qwen3:8b"
+  },
+  "checked_classes": [
+    "gap-missed: Verified missing schema/planning files directly impact metadata planning goals",
+    "unsupported-claim: No claims about codebase capabilities found",
+    "vague-findings: Findings are specific and actionable",
+    "restated-goals: Goals are addressed through analysis of required files"
+  ],
+  "sycophancy_screen": {
+    "reject_cap": 2,
+    "cap_overridden": false,
+    "cap_default": 2
+  }
+}

@@ -1,0 +1,2 @@
+# Atlas engineering decisions
+2026-12-26 — user-selected Rust REST+MCP and exact SurrealDB 4.1.5 retained; no stack contest. Reuse SDK/transport patterns, build typed graph and constrained composition domain. Evidence references not closure authority. Internal fixed domain service only; exact BSL license constraints recorded. Current documents and cached exact source reviewed; runtime verification at B4. Proven global packs or other repositories unchanged. Data and candidate claims are not deployed proof.

@@ -1,0 +1,50 @@
+{
+  "mode": "artifact",
+  "verdict": "BLOCK",
+  "judge_model": "qwen3:8b",
+  "producer_model": "unknown",
+  "isolation_mode": "rest-gateway:http://127.0.0.1:11434/v1",
+  "cross_model_check": "unverified-producer-unknown",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "file": "assessment.md",
+      "line": 22,
+      "claim": "Assessment claims Prometheus Skill Pack contains missing files without verifying their existence",
+      "evidence": "Cited paths show schemas/factory-capability-planning-index.schema.json and shared/scripts/factory-capability-plan.mjs are missing, but assessment.md states 'existing Prometheus Skill Pack source has' these files without checking their actual presence",
+      "suggested_fix": "Verify file existence in the current checkout before asserting their presence; update cited_paths to reflect accurate file status"
+    },
+    {
+      "severity": "WARNING",
+      "file": "assessment.md",
+      "line": 45,
+      "claim": "Assessment fails to address KBD compatibility requirements",
+      "evidence": "Goals require assessing KBD capability-planning index compatibility, but assessment.md only mentions needing to 'inspect receipt contracts' without analyzing actual KBD capability",
+      "suggested_fix": "Add analysis of KBD's current capability to consume Atlas composition reports without modification"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "assessment.md",
+      "line": 58,
+      "claim": "Assessment misses required metadata verification for versioned evidence",
+      "evidence": "Goals demand versioned evidence-linked metadata, but assessment.md only mentions 'committed document hashes' without showing how metadata versioning is implemented or verified",
+      "suggested_fix": "Add specific analysis of metadata versioning mechanisms and evidence linking protocols"
+    }
+  ],
+  "judge_identity": {
+    "providerConnectionId": "local-ollama",
+    "providerId": "ollama",
+    "modelId": "qwen3:8b"
+  },
+  "checked_classes": [
+    "Gaps missed: Checked assessment.md's claims against file_tree and found missing files",
+    "Unsupported claims: Verified file_tree against assessment.md's assertions",
+    "Vague findings: No ambiguous findings detected",
+    "Goals restated: No goal restatements found"
+  ],
+  "sycophancy_screen": {
+    "reject_cap": 2,
+    "cap_overridden": false,
+    "cap_default": 2
+  }
+}

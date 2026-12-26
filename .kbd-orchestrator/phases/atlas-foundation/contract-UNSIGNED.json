@@ -1,0 +1,822 @@
+{
+  "contractVersion": "2",
+  "kind": "kbd.adopted-contract",
+  "identity": {
+    "projectId": "41bf5c00-f169-4bfa-b6c7-43c99f154486",
+    "runId": "atlas-foundation-20261226T122048Z",
+    "phaseId": "atlas-foundation",
+    "planRevision": null,
+    "contractDigest": null
+  },
+  "digestNormalization": {
+    "algorithm": "sha256",
+    "command": "jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)'",
+    "rationale": "Freeze exact adopted content independent of stamps.",
+    "stalenessRule": "Mismatch against latest non-superseded adopted digest rejects stale evidence."
+  },
+  "adoptionSource": "Pending explicit operator adoption of this candidate contract; PA-OS-001 Origin Story alone approved on 2026-12-26.",
+  "decisionOwner": "Travis James",
+  "amendmentPolicy": "Material change requires explicit operator-reviewed superseding canonical adoption and required signature; no implicit new scope or closure.",
+  "releaseClaim": {
+    "userOperation": "Authorized planner queries the scoped catalog and receives evidence-bound candidate composition or explicit blocked/gap result via MCP/REST; catalog maintainer manages immutable metadata via REST.",
+    "supportedEnvironments": [
+      "Isolated Apple Silicon macOS MacBook Pro M1, actual Rust binary and separate actual SurrealDB 4.1.5, loopback only"
+    ],
+    "currentCapabilities": "Greenfield; approved Origin Story and source assessment exist, no executable Atlas or qualified catalog. Documentation and synthetic evidence cases only.",
+    "explicitUnknowns": [
+      "Exact runtime schema/transaction behavior, actual MCP/REST interoperability, performance, source inventory completeness, production identity, commercial licensing and hosted deployment not verified."
+    ]
+  },
+  "statusVocabulary": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_EXERCISED"
+  ],
+  "scenarioMatrix": [
+    {
+      "id": "PA-V-01",
+      "name": "Find known candidates without false qualification",
+      "actor": "Planning agent",
+      "usefulOutcome": "Exact candidate IDs/release/evidence status and no foreign identities",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-DISCOVERY",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S01: Find known candidates without false qualification",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "1.1+1.2+3.1+5.1",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; MCP find_capabilities; REST POST /v1/discovery",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Authorized stable scoped discovery of reusable candidates"
+      ],
+      "oracle": {
+        "observation": "Exact candidate IDs/release/evidence status and no foreign identities",
+        "expectedTruthSource": "Known allowed/denied candidate set with frozen source digests from catalog assessment and synthetic private fixtures",
+        "comparator": "Compare normalized response IDs/status/digests and independent graph readback to fixed expected list; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual alpha valid identity then beta credential and cross-tenant ID substitution: 403 or scoped 404; expired/invalid token 401; no foreign IDs and no effects. Wrong expected allowed ID triggers comparison failure.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-01"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    },
+    {
+      "id": "PA-V-02",
+      "name": "Resolve transitive constrained composition",
+      "actor": "Planning agent",
+      "usefulOutcome": "Typed edge paths and allowed platform/privacy/contract constraints; explicit incomplete/conflict/cycle/cap status",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-COMPOSE",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S02: Resolve transitive constrained composition",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "3.1",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; MCP resolve_dependencies and REST POST /v1/compositions/resolve",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Bounded directed multi-hop graph traversal and hard constraint composition"
+      ],
+      "oracle": {
+        "observation": "Typed edge paths and allowed platform/privacy/contract constraints; explicit incomplete/conflict/cycle/cap status",
+        "expectedTruthSource": "Frozen E4 positive/negative and clinical reference graph with independently authored fixture edges and expected tuple disposition",
+        "comparator": "Compare exact sorted path, relation endpoints, tuple and blocker reason to fixed reference graph; independent DB readback; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual unresolved reachable cycle BLOCKED with path; depth 9 against max 8 LIMIT_EXCEEDED incomplete; contract/platform mismatch BLOCKED and missing evidence UNKNOWN. Wrong expected path comparator fails.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-02"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    },
+    {
+      "id": "PA-V-03",
+      "name": "Distinguish exact qualified version and unknowns",
+      "actor": "Planning agent",
+      "usefulOutcome": "Expected version-specific evidence status and old snapshot readback",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-QUALIFICATION",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S03: Distinguish exact qualified version and unknowns",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "2.2",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; REST POST /v1/discovery and MCP find_capabilities",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Exact version and evidence status distinction, no inferred qualification"
+      ],
+      "oracle": {
+        "observation": "Expected version-specific evidence status and old snapshot readback",
+        "expectedTruthSource": "Independent two-version fixture ledger including matching, missing and stale receipt digests",
+        "comparator": "Compare exact version/status, receipt applicability and historical snapshot to independent fixture source and database read; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual stale/failed/mismatched receipt for new version must never be qualified; historical snapshot remains unchanged. Wrong expected qualified version comparator fails.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-03"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    },
+    {
+      "id": "PA-V-04",
+      "name": "Mutate catalog correctly and exactly once",
+      "actor": "Catalog owner",
+      "usefulOutcome": "Expected committed revision/receipt, stored typed nodes and endpoints, exactly one receipt after replay, no effect for conflicts",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-MANAGE",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S04: Mutate catalog correctly and exactly once",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "1.2+2.1+4.1",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; REST POST /v1/catalog/changes and GET /v1/catalog/changes/id",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Validated source manifest/REST catalog mutation with scoped idempotency, CAS and audit"
+      ],
+      "oracle": {
+        "observation": "Expected committed revision/receipt, stored typed nodes and endpoints, exactly one receipt after replay, no effect for conflicts",
+        "expectedTruthSource": "Independent manifest source hash and known expected graph delta; prior snapshot and observer before/after",
+        "comparator": "Compare actual status, change receipt, independent DB record counts, endpoint IDs and head equality; exact replay must preserve head; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual exact duplicate returns original success receipt with same head; changed key payload or stale CAS 409; unauthorized role/tenant, dangling relations, bad hash/path refused with independent no-effect readback. False extra receipt or revision comparator fails.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-04"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    },
+    {
+      "id": "PA-V-05",
+      "name": "Preserve HTTP and MCP facts over owned restart",
+      "actor": "REST and MCP consumers",
+      "usefulOutcome": "Same scoped snapshot/evidence and durable state before/after restart",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-PARITY",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S05: Preserve HTTP and MCP facts over owned restart",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "4.2",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; REST POST /v1/discovery and MCP find_capabilities/resource read; stop/restart owned local service and Surreal daemon",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Same authorized snapshot across REST and MCP including actual restart persistence"
+      ],
+      "oracle": {
+        "observation": "Same scoped snapshot/evidence and durable state before/after restart",
+        "expectedTruthSource": "Independent frozen authorized graph fixture and separate read-only Surreal observer before/after",
+        "comparator": "Canonical response comparison by immutable ID/digest/status plus independent persistence check, not HTTP success alone; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual stop/restart owned service and DB, independent persisted head/graph readback; stop only fixture DB -> 503/BLOCKED not successful empty, restore; invalid or cross-tenant MCP resource denied. Wrong expected snapshot comparator fails.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-05"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    },
+    {
+      "id": "PA-V-06",
+      "name": "Retain receipt scope and invalidate only affected tuple",
+      "actor": "Verifier operator",
+      "usefulOutcome": "Expected proof exact tuple/environment/fixture, prior receipt readback, affected status stale/unrelated unchanged",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-EVIDENCE",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S06: Retain receipt scope and invalidate only affected tuple",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "2.2",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; REST POST /v1/evidence/receipts and POST /v1/compositions/validate",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Exact scoped verifier receipt registration and selective invalidation"
+      ],
+      "oracle": {
+        "observation": "Expected proof exact tuple/environment/fixture, prior receipt readback, affected status stale/unrelated unchanged",
+        "expectedTruthSource": "Independent fixture receipt ledger, positive and failed/forged/revoked variants and expected affected set",
+        "comparator": "Compare independent receipt digest, exact subjects, expected eligibility changes/subset and DB revision/readback; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual forged, source-mismatched, revoked/failed receipt and unauthorized role cannot create qualifying edge or unauthorized revision; independently read exact affected/unrelated statuses. Wrong expected receipt/tuple comparator fails.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-06"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    },
+    {
+      "id": "PA-V-07",
+      "name": "Avoid inventing obligations or hidden gaps",
+      "actor": "Planning agent",
+      "usefulOutcome": "Expected distinct UAR/Boss scope reports, typed blocked result plus unchanged KBD index and store head",
+      "sourceRequirement": "openspec:atlas-capability-graph#PA-R-FAIL-CLOSED",
+      "reasonNow": "Confirmed PA-OS-001 scene PA-S07: Avoid inventing obligations or hidden gaps",
+      "likelihood": "UNKNOWN",
+      "mandatory": true,
+      "ownerTask": "3.2+5.2",
+      "productionEntry": "target/debug/prometheus-atlas with local fixture config; REST POST /v1/compositions/resolve and MCP resolve_dependencies",
+      "realCollaborators": [
+        "actual Atlas Rust binary",
+        "actual SurrealDB server 4.1.5 with separate namespace/database and observer",
+        "real loopback HTTP client",
+        "real rmcp streamable HTTP client"
+      ],
+      "substitutedBoundaries": [
+        "Synthetic source metadata and fixture receipt ledger; synthetic identity authority, not real production issuer or live Verify service"
+      ],
+      "scopeRefs": [
+        "Explicit blocked/unknown results and preserved approved KBD scope"
+      ],
+      "oracle": {
+        "observation": "Expected distinct UAR/Boss scope reports, typed blocked result plus unchanged KBD index and store head",
+        "expectedTruthSource": "Frozen paired approved-intent fixture and independent initial KBD requirement identities/order/closure digest; contradiction fixture",
+        "comparator": "Compare exact required and informational impacted IDs with independent expected scope; independently rehash canonical read-only requirement projection and DB snapshot; positive scenario command exercises the complete positive and real negative control matrix, independently compares no unintended effects; separate wrong expected fact fails comparator with captured differing values, not unconditional exit.",
+        "tolerance": "Exact stable IDs, digest, status and persisted effect; no implicit pass or fuzzy proof",
+        "paths": [
+          "tests/features/atlas_foundation.feature",
+          "tests/vlbv/atlas_oracle.rs",
+          "scripts/vlbv-atlas.sh",
+          "catalog/candidates/cases/atlas-reference-expectations.json",
+          "docs/specification/NEGATIVE-CONTROL-MATRIX.md"
+        ]
+      },
+      "negativeControl": {
+        "input": "Actual contradictory and unsupported scope requests BLOCKED/UNKNOWN and same frozen graph with separate approved intents; independent canonical and DB readback unchanged. Wrong required Boss fallback comparator fails.",
+        "expectedRejection": "Actual product must show all named expected denial/no-effect or idempotent replay facts; separate deliberately false independent expected fact must fail the meaningful comparator and exit 42 only from the captured mismatch. Infrastructure failure is BLOCKED, not a sensitivity pass.",
+        "expectedExit": 42,
+        "commandRef": "negative-07"
+      },
+      "fixtures": "Independent proposed owner reference catalog/candidates/cases/atlas-reference-expectations.json SHA-256 187c42ae82525fb62bd9133d058fa6084f08858db3e56c52e8f7370b4804df47; candidate evidence hashes and explicit synthetic identities; use fresh private scratch root and localhost ports, no shared DB credentials/data.",
+      "evidence": "Candidate tree/lockfile digests, exact service+DB versions, fixture/reference/oracle digests, scoped REST/MCP request and response facts, separate database observer results, actual command exit/stderr, cleanup/readback. No full credentials or private records.",
+      "limitations": [
+        "No production issuer, deployment, customer data or model quality claim",
+        "Synthetic receipt is not production qualification"
+      ],
+      "invalidationKeys": [
+        "candidate-source-and-lock-digest",
+        "actual-SurrealDB-version",
+        "fixture-and-oracle-sha256",
+        "authorized-snapshot-and-identity-policy",
+        "scenario-specific-version-tuple"
+      ],
+      "restoration": "Stop only owned test processes, remove disposable run root or retain sanitized evidence as authorized; independent check no ports/processes changed outside fixture; preserve receipts and all failures."
+    }
+  ],
+  "functionalScope": [
+    "Authorized stable scoped discovery of reusable candidates",
+    "Bounded directed multi-hop graph traversal and hard constraint composition",
+    "Exact version and evidence status distinction, no inferred qualification",
+    "Validated source manifest/REST catalog mutation with scoped idempotency, CAS and audit",
+    "Same authorized snapshot across REST and MCP including actual restart persistence",
+    "Exact scoped verifier receipt registration and selective invalidation",
+    "Explicit blocked/unknown results and preserved approved KBD scope"
+  ],
+  "resilienceScope": {
+    "policy": "Adopted resilience never deferred; bounded failure -> checkpoint BLOCKED, preserve prior effects and attempts.",
+    "deferredOptional": [
+      "Production Ory/Gate integration",
+      "Long graph performance at scale and external model benchmark",
+      "Other OS/hosted production deployments",
+      "Full pack installer schema completeness; no global pack change"
+    ]
+  },
+  "exclusions": [
+    "No production or customer deployment, private records, paid inference, live account access, broad source ingestion, DB-as-a-service, generic SQL, execution/provisioning or changes to established projects/pack/ledger."
+  ],
+  "requiredSafetyChecks": [
+    {
+      "id": "AUTH-SCOPE",
+      "description": "Every API/request/resource/edge scoped, no foreign existence disclosure or unauthorized mutation.",
+      "scenarioIds": [
+        "PA-V-01",
+        "PA-V-04",
+        "PA-V-05",
+        "PA-V-06"
+      ]
+    },
+    {
+      "id": "PROOF-SCOPE",
+      "description": "Exact version, provenance and scope; unknown/stale/failed not certified; immutable evidence.",
+      "scenarioIds": [
+        "PA-V-02",
+        "PA-V-03",
+        "PA-V-06"
+      ]
+    },
+    {
+      "id": "NO-EXTERNAL-EFFECT",
+      "description": "No unauthorized execution, writes to projects or ledger, or unbounded traversal.",
+      "scenarioIds": [
+        "PA-V-02",
+        "PA-V-04",
+        "PA-V-07"
+      ]
+    },
+    {
+      "id": "PERSISTENCE",
+      "description": "Atomic receipt and restart durability; no false success or duplicate effect.",
+      "scenarioIds": [
+        "PA-V-04",
+        "PA-V-05"
+      ]
+    }
+  ],
+  "budgets": {
+    "timeMinutes": 120,
+    "toolCalls": 120,
+    "firstRunFailures": 1,
+    "repairAttempts": 1,
+    "noProgressLimit": 3,
+    "tokenBudget": "UNKNOWN",
+    "tokenFallback": "One lead context, existing local Qwen3 critique only; no paid/remote model calls. Proposed limits require operator adoption before execution. B4 <=30 minutes, 4 CPUs, 8 GiB RAM, 12 GiB scratch; one bounded B5 only.",
+    "exhaustion": "Checkpoint + BLOCKED, preserve all receipts and closed work; never waive safety or silently retry."
+  },
+  "evidenceInvalidation": "Only affected source/lock/fixture/oracle/snapshot/tuple/identity policy changes invalidate relevant evidence; preserve original results and receipt history.",
+  "workerRoutes": {
+    "agent": "Loci sole lead",
+    "model": "Current ChatGPT session; exact producer model ID not exposed. Qwen3 8B local fresh-context critique with degraded canonical independence; no frontier review claimed.",
+    "billing": "No incremental paid inference or metered CI. Existing local system only.",
+    "subagents": "No competing writers; use independent artifact review if authorized, never infer new authority.",
+    "reviewRoundsMax": 2
+  },
+  "boundaryPacket": {
+    "postImplementationOnly": true,
+    "singleRun": true,
+    "commands": [
+      {
+        "id": "atlas-check",
+        "argv": [
+          "cargo",
+          "check",
+          "--workspace",
+          "--locked"
+        ],
+        "kind": "build",
+        "cwd": "."
+      },
+      {
+        "id": "atlas-build",
+        "argv": [
+          "cargo",
+          "build",
+          "--workspace",
+          "--locked"
+        ],
+        "kind": "build",
+        "cwd": "."
+      },
+      {
+        "id": "atlas-clippy",
+        "argv": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "kind": "build",
+        "cwd": "."
+      },
+      {
+        "id": "atlas-start",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "prepare"
+        ],
+        "kind": "run",
+        "cwd": "."
+      },
+      {
+        "id": "atlas-test",
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "kind": "run",
+        "cwd": "."
+      },
+      {
+        "id": "scenario-01",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-01"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-01"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-01",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-01"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-01"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "scenario-02",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-02"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-02"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-02",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-02"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-02"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "scenario-03",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-03"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-03"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-03",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-03"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-03"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "scenario-04",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-04"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-04"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-04",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-04"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-04"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "scenario-05",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-05"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-05"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-05",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-05"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-05"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "scenario-06",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-06"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-06"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-06",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-06"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-06"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "scenario-07",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "scenario",
+          "PA-V-07"
+        ],
+        "kind": "scenario",
+        "scenarioIds": [
+          "PA-V-07"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "negative-07",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "negative",
+          "PA-V-07"
+        ],
+        "kind": "negativeControl",
+        "scenarioIds": [
+          "PA-V-07"
+        ],
+        "cwd": "."
+      },
+      {
+        "id": "atlas-cleanup",
+        "argv": [
+          "bash",
+          "scripts/vlbv-atlas.sh",
+          "cleanup"
+        ],
+        "kind": "run",
+        "cwd": "."
+      }
+    ],
+    "expectedEffects": [
+      "Build candidate workspace once under locked deps; actual local DB/service on unique loopback ports; synthetic metadata changes only in disposable namespace; preserve sensitive data boundary; independent readback receipts."
+    ],
+    "requiredApprovals": "Explicit candidate contract and proposed budgets by operator; distinct B4 authorization after coherent implementation; separate B5 if failure; no production deployment/push/paid model authority.",
+    "receipts": [
+      ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/receipt.json",
+      ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/observations.json"
+    ],
+    "cleanup": [
+      "Stop only disposable Atlas/SurrealDB processes; record port and file restoration; retain redacted receipts; no other services interrupted."
+    ],
+    "runnerOutputGlobs": [
+      "target/**",
+      ".kbd-orchestrator/phases/atlas-foundation/evidence/b4/**"
+    ],
+    "stopConditions": [
+      "Each positive scenario checks real positive and product rejection/idempotency/no-effect controls; separate negativeControl deliberately falsifies a known expected fact and must produce meaningful comparator mismatch and exact child exit 42. Infra error is BLOCKED; returning 42 without mismatch is FAIL.",
+      "Actual B4 prerequisite or bind mismatch, unauthorized effect, unexpected failure, time/resource/call budget exhaustion or unverified service version => BLOCKED or FAIL with precise receipt, stop and restore. No hidden retries."
+    ]
+  },
+  "status": {
+    "implementationComplete": false
+  },
+  "calibration": {
+    "examplesPath": "docs/specification/OWNER-CALIBRATION-CANDIDATE.md",
+    "sha256": "32925a034705171ba63a878a9b304789e1b14361c48ab38450ad66e8b13d5dbf"
+  },
+  "method": {
+    "name": "VLBV",
+    "packVersion": "1.25.1",
+    "referenceSha256": "2377a56733c735e8bf92b3d6fe931da2c1c72ce930fdebd35a87b129065c3c67",
+    "openspecVersion": "2.3.0"
+  },
+  "closure": {
+    "implementationComplete": false,
+    "behaviorAccepted": false,
+    "releaseEligible": false,
+    "releaseAuthorized": false
+  }
+}

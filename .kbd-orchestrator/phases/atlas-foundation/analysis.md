@@ -1,0 +1,80 @@
+# PA-AN-001 — Atlas engineering landscape and build/reuse decision
+2026-12-26. Canonical Analyze is now in progress after Assess handoff revision 5. Research decision, not an adopted contract.
+
+## Decision
+Use one Rust service with CLEAN boundaries: a deterministic domain/application layer, versioned SurrealDB 4.1.5 storage adapter, Axum REST adapter and official rmcp MCP adapter. Reuse the already-established exact SDK pins and transport patterns in Surreal Memory Server rather than copying the memory graph or constructing a second planning runtime. Keep all policy decisions local and expose read-only composition tools; catalog authors maintain typed immutable revisions via REST. The graph provides facts and evidence, never authority to execute or alter KBD requirements. KnowCraft is the first consumer. The existing KBD factory-capability planner still owns task dependency ordering after intent and specification adoption.
+
+## Search and source budget
+Tier 1: inspected existing local repositories and committed manifests during Assess; this research pass used GitHub repository discovery for software catalog/Backstage, Rust catalog graph, and Prometheus Verify; inspected Verify README and issues #1/#7. Generic search produced no relevant full Rust solution to this particular scoped evidence problem; it is not an exhaustive claim that none exists. Tier 2: Context7 RMCP and Axum documentation (current, not confirmed matching target releases) and previously collected SurrealDB binding/graph docs; inspected cached exact source to confirm API availability. Tier 3: locally cached crates.io package manifests and license files, no new installation. Existing git revisions are stronger than search-result popularity; not enough evidence for a maintenance guarantee. No tier-4 expansion because the prescribed stack and reuse candidates answer the implementation decision. No external inference, code build or test.
+
+| Gap | Candidate | Verdict and reason |
+|---|---|---|
+| PA-G01: scoped durable versioned graph | SurrealDB + surrealdb-types =4.1.5 | ADOPT exact operator pin, remote protocol-ws adapter against actual separate local daemon. Cached manifests expose protocol-ws, protocol-http, rustls; `src/method/query.rs` exposes bind and take; verify actual native relation and transaction semantics at B4. Never use memory-only DB as the primary evidence. |
+| PA-G01 | Surreal Memory Server rev fcaa8970571d | ADAPT connection/auth/HTTP patterns; REJECT reuse of name/string-based graph and whole-graph read. Atlas needs immutable typed entity/revision identities, typed directed relation edges, verified snapshots and bounded traversal. Do not fork duplicative runtime. |
+| PA-G02: same-domain REST + MCP | Axum 0.8.9, Tokio 1.50.0 | ADOPT cached compatible pins; use request-scoped authenticated context, shared application trait, bounded limits and typed errors. Local manifest MIT, MSRV 1.80/1.71 respectively. No global token-derived request state. |
+| PA-G02 | rmcp 3.17.0 (Apache-2.0; Rust 1.88) | ADOPT official SDK same pin as memory server; inspect exact cached `transport/streamable_http_server/tower.rs` StreamableHttpService and request Parts extensions. Mount private streamable HTTP with authentication on each request, not just initial MCP ID; no generic execution. |
+| PA-G03: versions and constraint checks | semver 1.0.28 | ADOPT carefully: semantic versions only where explicit; non-semver commit/image identifiers compare exactly and never coerced. Cached MIT OR Apache-2.0; Rust 1.68. |
+| PA-G04: catalogue vocabulary | Backstage system model and well-known relations | REFERENCE vocabulary and direction; no new portal runtime. Backstage docs establish component/API/resource relationships, not Atlas version-pinned compatibility or evidence certification. |
+| PA-G05: authoritative proof | Prometheus Verify W06 | REFERENCE receipt shape and invalidation (planned, not qualified). README blob 34568f296f93cef11e5f6ebd02a549e730fbb391 explicitly says no qualified implementation; issue #7 describes `pv.claim/1`, candidate manifests, host-owned VLBV receipts, immutable exact subject/fixture/statement digests, redaction, dependency invalidation, and no new verdict. Atlas stores only scoped receipt references and must not confer a verdict. |
+| PA-G05 | Throughline + existing KBD planner + Prometheus Knowledge | REFERENCE approved Origin Story and read-only canonical requirement/closure projection; export graph evidence and selection separate from authority. Reuse scoped immutable snapshots concept. No duplicate orchestration/memory service. |
+
+## License and deployment boundary
+Exact cached SurrealDB and surrealdb-types 4.1.5 LICENSE files specify BSL 1.1, with an Additional Use Grant excluding a database service that enables third parties other than direct employees/contractors to control schemas or tables. The license text identifies the 4.0 licensed work and change date 2030-11-03. Treat Atlas as an internal application catalog with fixed domain operations, not database-as-a-service or general SQL/schema CRUD. No public/commercial production exposure in this phase; future distribution or multi-tenant commercial database functionality requires explicit licensing review. Do not call the 4.1.5 SDK/server unrestricted open source. Confirm exact daemon licensing and deployment policy before expansion.
+
+## Source links
+- [SurrealDB](https://github.com/surrealdb/surrealdb), [licensing](https://surrealdb.com/legal), exact cached Cargo sources and licenses.
+- [Axum middleware](https://github.com/tokio-rs/axum/blob/main/axum/src/docs/middleware.md) and [shared state](https://github.com/tokio-rs/axum/blob/main/axum/src/docs/routing/with_state.md).
+- [RMCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk/), [Streamable HTTP service](https://docs.rs/rmcp/latest/rmcp/transport/streamable_http_server/tower/struct.StreamableHttpService.html); examples are current docs, exact 3.17.0 pinned source inspection above, full compile/interop reserved for B4.
+- [Semver](https://github.com/dtolnay/semver), exact cached metadata.
+- [Backstage relations](https://backstage.io/docs/features/software-catalog/well-known-relations/), [system model](https://backstage.io/docs/features/software-catalog/system-model/).
+- [Verify pilot tracker](https://github.com/Prometheus-AGS/prometheus-verify/issues/1) and [W06 receipt integration](https://github.com/Prometheus-AGS/prometheus-verify/issues/7), [UAR #421 scope boundary](https://github.com/Prometheus-AGS/universal-agent-runtime/issues/421).
+
+## Build-required domain features
+1. Typed metadata + disciplined ingestion: immutable version identity, source snapshot SHA, license, platform, interface versions, capabilities and dependency constraints; candidate/proven/stale/deprecated/withdrawn status; item-versus-composition evidence; owner/tenant visibility. Changes committed atomically in a monotonically versioned catalog snapshot; no hard deletes of referenced claims. Assess may generate proposed metadata based on explicitly allowed committed sources, not execute project code or collect secrets; Plan records recommendations and requirement trace references, never changes proof status. Unknown or inaccessible inventory explicitly counted.
+2. Bounded deterministic graph resolver: stable sorted candidates/edges, traversal with visited set and explicit maximum depth/node/edge counts, hard version/platform/privacy/contract constraints, optional alternatives with reason, cycle detection and typed unknown/conflict/limit results. Follow directed requirement edges; reverse impact is informational only. No writes or execution from query. The same graph with differing approved intents must not import unrelated consumer obligations.
+3. REST mutation + read interface, MCP tools/resources; same domain layer and exact authorized snapshot, input cardinality and bounds. No generic database query, URL fetch, shell or external permission escalation. All endpoints authenticated and scoped except minimal non-sensitive health. Recheck principal when expanding every edge; reject caller-provided tenant substitution.
+4. Exact-version proof registration: verifier-admin role accepts only minimized independently validated receipt referencing version tuple, environment, case, result and digest. Recorded observed isolated/synthetic proof cannot become production qualification; stale or failed evidence yields gap, affects only dependent tuples. A generated plan cannot self-certify. Production promotion remains separate.
+5. Evaluation/fixture: independent actual SurrealDB server 4.1.5, real REST/MCP client and separately authenticated restricted observer querying persisted graph metadata; repeat from clean snapshot after service+DB restart. Use E4 positive and negative, clinical design constraint and paired scope noninheritance as candidate fixtures. Freeze same facts, same input, same allowed access and same model/harness for graph vs flat retrieval; report coverage/correctness, invalid assertions/traceability and cost/time only when measured. If no sanctioned model call, deterministic fixture reference only; do not fabricate model performance.
+
+## Risks / limits before adoption
+- Source-owned configuration/pins and deployment decision remain operator controlled; don't edit protected versions.toml; pin proposed contract and lockfile through approved route.
+- Verify exact 4.1.5 native relation schema, transactional snapshot concurrency and database permissions at real B4; not a documentation claim. Candidate SDK feature subset minimises binary complexity; avoid unnecessary embedded engine features.
+- Strong authenticated identity design needs a precise choice. For v0.1 isolate bind to loopback, independently issued scoped ephemeral principals/credential fixture from test runner or approved internal Ory/Flint Gate route; qualification must demonstrate rejection of bad credentials and cross-tenant IDs. No production issuer or actual user records. Future production identity integration requires exact issuer, audience and tenant/session qualification.
+- Actual global inventory discovery must be paginated and redacted, never confuse 228 registered replicas with products, use logical identity dedupe and versioned committed manifest references. Start with nine real candidate records and avoid broad claims; expand authorized source namespaces only within catalog access policy.
+- KBD scope: local Assess critique completed with unresolved findings and known identity limits; Analyze review pending, no product code/compile or execution authority. The evidence fixture and plan can be authored as candidate requirements, subject to adoption and separate bounded B4 authorization.
+
+## Assess finding resolution and exact planner boundary
+The source planner `factory-capability-plan.mjs` at 649abc2e42b5 reads a pinned `factory-capability-planning/v1` JSON index and produces read-only ready, blocked, why, coverage and report projections. Its required root fields are schemaVersion, fixtureKind, project, pack, candidate, source, requirements, optionalServices. Each requirement has existing stable id, capabilityId, scenarioIds with status and optional receipt/evidenceDependencies, dependencies, writeOwner, writeBoundary, userImpact, harm, unblockValue, evidenceMinutes, outcome, allowedEffects. Source SHA and candidate revision are explicit. Atlas must export a separate report of candidate component/release/edge IDs and provenance; an operator-adopted KBD mapper combines only selected evidence pointers with existing authorized requirement IDs and leaves owner, effects, priorities, dependencies and closure status authoritative. The planner cannot consume raw graph JSON directly; no new change to the existing planner is presumed. Source schema/readback digests are in Assess; installed script available but schema missing at flat path. B4 can prove adapter output against a committed vendored *fixture* (license and digest verified), and the real existing planner with isolated read-only source checkout as collaborator if available; installation integration remains explicit gap until shipped schema present. Never edit global pack. Reverse consumer reachability reports only impact unless user adopts direct requirement. Evidence revision mechanism: immutable component-release, contract, edge, and receipt IDs; snapshot root stores ordered change sequence + digest; optimistic compare revision and atomically write newer facts and snapshot head. Persisted readback independently verifies exact graph nodes, in/out edge endpoints, scope and receipt hashes; compare digest-bound old/new snapshot, not mutable labels. Documented candidate claims remain nonqualified until source-matching independently verified receipt. Both critical assessment notes carried as decisions/risks; no third Assess vet or fabricated PASS.
+
+## Recalled lessons and gaps
+2026-10-05 preservation of exact failure and source evidence means keep original negative result and constrain invalidation per exact tuple. 2026-10-11 agent-run verification with operator authorization means B4 actual local service not manual partial CTO tests. 2026-10-11 authoritative publish manifest means the graph cites frozen source manifests, not file rescans. No recall knowledge gaps recorded.
+
+## Local critique round 1 disposition
+The reviewer flagged missing paths because packet file_tree describes the new Atlas repo whereas the named files belong to external pinned source checkouts/cache. Verified the actual source file hashes/symbols independently and captured minimized `docs/assessment/external-source-readback.json`. Do not copy dependency source into Atlas, claim a missing installed schema is present, or fabricate Atlas implementation evidence. Warning correctly distinguishes proposed graph semantics from existing library capability: native typed relation schema and bounded traversal are **Atlas-specific build requirements**, not an available prebuilt implementation. Store each immutable release/contract/edge/receipt ID separately with tenant and SHA; atomic revision/snapshot head, typed endpoints, explicit visit and traversal bounds; assess exact datastore behavior at B4. The candidate registry identifies these gaps and risks. Full current docs do not substitute exact-version readback. Local review has producer identity degraded and is not frontier certification.
+
+## Unresolved review findings
+Two-round artifact review capped; local critique remains BLOCK, no frontier or acceptance certification. Preserve findings below for Spec.
+
+```json
+{
+  "severity": "CRITICAL",
+  "file": "analysis.md",
+  "line": 0,
+  "claim": "Analysis relies on non-existent source files",
+  "evidence": "Cited_paths lists missing files: src/method/query.rs, transport/streamable_http_server/tower.rs, factory-capability-plan.mjs. These files are referenced in analysis.md's evidence but absent from the file_tree.",
+  "suggested_fix": "Verify all cited source files exist in the file_tree before finalizing analysis. Replace missing references with verifiable artifacts."
+}
+```
+
+```json
+{
+  "severity": "CRITICAL",
+  "file": "library-candidates.json",
+  "line": 0,
+  "claim": "Candidates lack verifiable source evidence",
+  "evidence": "Candidates like cand-001 (SurrealDB) reference src/method/query.rs and transport/streamable_http_server/tower.rs which are missing from file_tree. Constraints prohibit evidence from stale or unverifiable sources.",
+  "suggested_fix": "Update candidate evidence to reference files present in file_tree. Remove or revise candidates relying on missing source artifacts."
+}
+```
+
+Actual source check: source files verified at pinned cache/original repository, minimized hash/symbol readback in docs/assessment/external-source-readback.json. They are intentionally not copied into greenfield Atlas. Installed schema gap unresolved. WARNING: new immutable graph is not prebuilt; explicit build_required candidate and typed spec must resolve it. Treat these as scoped design/packaging risks.

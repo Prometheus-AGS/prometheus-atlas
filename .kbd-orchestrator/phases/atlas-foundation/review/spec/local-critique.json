@@ -1,0 +1,85 @@
+{
+  "mode": "artifact",
+  "verdict": "BLOCK",
+  "judge_model": "qwen3:8b",
+  "producer_model": "unknown",
+  "isolation_mode": "rest-gateway:http://127.0.0.1:11434/v1",
+  "cross_model_check": "unverified-producer-unknown",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-01 scoped discovery",
+      "evidence": "Oracle compares normalized response IDs/status/digests to fixed expected list, but no explicit test coverage for synthetic identity authority substitution. Missing negative control for unauthorized tenant query rejection.",
+      "suggested_fix": "Add test for synthetic identity substitution in PA-V-01 negative control; ensure oracle explicitly rejects cross-tenant queries with 42 exit code.",
+      "judge_severity": "blocking"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-02 transitive constraints",
+      "evidence": "Oracle expects exact sorted path comparison but lacks test coverage for cycle detection. Missing negative control for depth-limit exceeded scenarios.",
+      "suggested_fix": "Implement cycle detection test in PA-V-02 negative control; add explicit LIMIT_EXCEEDED exit code validation in oracle comparator.",
+      "judge_severity": "blocking"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-03 version distinction",
+      "evidence": "Oracle requires exact version/status comparison but no test coverage for stale receipt validation. Missing negative control for failed receipt substitution.",
+      "suggested_fix": "Add test for stale receipt substitution in PA-V-03 negative control; ensure oracle explicitly rejects failed receipt with 42 exit code.",
+      "judge_severity": "blocking"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-04 catalog mutation",
+      "evidence": "Oracle compares change receipts but lacks test coverage for replay safety. Missing negative control for duplicate mutation attempts.",
+      "suggested_fix": "Implement replay safety test in PA-V-04 negative control; add explicit duplicate mutation rejection with 42 exit code.",
+      "judge_severity": "blocking"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-05 protocol parity",
+      "evidence": "Oracle compares canonical response but no test coverage for DB persistence verification. Missing negative control for unavailable DB rejection.",
+      "suggested_fix": "Add DB persistence verification test in PA-V-05 negative control; ensure oracle explicitly rejects unavailable DB with 42 exit code.",
+      "judge_severity": "blocking"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-06 evidence registration",
+      "evidence": "Oracle requires exact receipt comparison but lacks test coverage for forged receipt validation. Missing negative control for unauthorized receipt substitution.",
+      "suggested_fix": "Implement forged receipt validation test in PA-V-06 negative control; add explicit unauthorized receipt rejection with 42 exit code.",
+      "judge_severity": "blocking"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "contract-UNSIGNED.json",
+      "claim": "PA-V-07 scope noninheritance",
+      "evidence": "Oracle expects distinct UAR/Boss scope reports but no test coverage for contradiction resolution. Missing negative control for unsupported scope requests.",
+      "suggested_fix": "Add contradiction resolution test in PA-V-07 negative control; ensure oracle explicitly rejects unsupported scope with 42 exit code.",
+      "judge_severity": "blocking"
+    }
+  ],
+  "judge_identity": {
+    "providerConnectionId": "local-ollama",
+    "providerId": "ollama",
+    "modelId": "qwen3:8b"
+  },
+  "checked_classes": [
+    "PA-V-01: Synthetic identity substitution rejection",
+    "PA-V-02: Cycle detection and depth-limit validation",
+    "PA-V-03: Stale receipt validation",
+    "PA-V-04: Replay safety and duplicate mutation",
+    "PA-V-05: DB persistence verification",
+    "PA-V-06: Forged receipt validation",
+    "PA-V-07: Contradiction resolution"
+  ],
+  "sycophancy_screen": {
+    "reject_cap": 2,
+    "cap_overridden": false,
+    "cap_default": 2
+  }
+}

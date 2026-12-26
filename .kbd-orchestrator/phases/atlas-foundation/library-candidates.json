@@ -1,0 +1,198 @@
+{
+  "phase": "atlas-foundation",
+  "generated_at": "2026-12-26T16:04:33.168610+00:00",
+  "research_budget": {
+    "max_queries_per_tier": 8,
+    "max_minutes": 20,
+    "queries_used": {
+      "tier1": 7,
+      "tier2": 4,
+      "tier3": 1,
+      "tier4": 0
+    }
+  },
+  "gaps_addressed": [
+    "PA-G01",
+    "PA-G02",
+    "PA-G03",
+    "PA-G04",
+    "PA-G05"
+  ],
+  "candidates": [
+    {
+      "id": "cand-001",
+      "name": "SurrealDB and surrealdb-types =4.1.5",
+      "kind": "library",
+      "registry": "crates",
+      "fit_for_gap": "PA-G01",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": 2,
+          "source_url": "https://github.com/surrealdb/surrealdb",
+          "claim": "Exact local cached manifests, bind/take API and BSL license inspected; protocol-ws feature available."
+        }
+      ],
+      "risks": [
+        "Real daemon and graph transaction qualification pending; DBaaS/public commercial scope excluded."
+      ],
+      "decision_rationale": "Exact local cached manifests, bind/take API and BSL license inspected; protocol-ws feature available.",
+      "license": "BSL-1.1"
+    },
+    {
+      "id": "cand-002",
+      "name": "Surreal Memory Server fcaa8970571d",
+      "kind": "service",
+      "registry": "none",
+      "fit_for_gap": "PA-G01",
+      "verdict": "adapt",
+      "evidence": [
+        {
+          "tier": 1,
+          "source_url": "https://github.com/Prometheus-AGS/surreal-memory-server",
+          "claim": "Existing exact SDK and transport/auth patterns; generic from/to string relations and whole-graph read are insufficient."
+        }
+      ],
+      "risks": [
+        "Adapt narrow patterns only; preserve memory and learning boundary."
+      ],
+      "decision_rationale": "Existing exact SDK and transport/auth patterns; generic from/to string relations and whole-graph read are insufficient.",
+      "license": "MIT"
+    },
+    {
+      "id": "cand-003",
+      "name": "Axum 0.8.9 + Tokio 1.50.0",
+      "kind": "framework",
+      "registry": "crates",
+      "fit_for_gap": "PA-G02",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": 2,
+          "source_url": "https://github.com/tokio-rs/axum",
+          "claim": "Cached pins and middleware/state docs; per-request principal distinct from shared state."
+        }
+      ],
+      "risks": [
+        "Exact 0.8.9 source and real behavior verified at B4."
+      ],
+      "decision_rationale": "Cached pins and middleware/state docs; per-request principal distinct from shared state.",
+      "license": "MIT"
+    },
+    {
+      "id": "cand-004",
+      "name": "rmcp 3.17.0",
+      "kind": "library",
+      "registry": "crates",
+      "fit_for_gap": "PA-G02",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": 2,
+          "source_url": "https://github.com/modelcontextprotocol/rust-sdk",
+          "claim": "Cached exact tool transport source and current documentation; request extensions available."
+        }
+      ],
+      "risks": [
+        "Auth on every request and actual MCP client compatibility require B4."
+      ],
+      "decision_rationale": "Cached exact tool transport source and current documentation; request extensions available.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "cand-005",
+      "name": "semver 1.0.28",
+      "kind": "library",
+      "registry": "crates",
+      "fit_for_gap": "PA-G03",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": 2,
+          "source_url": "https://github.com/dtolnay/semver",
+          "claim": "Cached exact manifest for semantic version comparisons."
+        }
+      ],
+      "risks": [
+        "Do not coerce commit or nonsemver contract IDs."
+      ],
+      "decision_rationale": "Cached exact manifest for semantic version comparisons.",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "cand-006",
+      "name": "Backstage catalog relation vocabulary",
+      "kind": "pattern",
+      "registry": "none",
+      "fit_for_gap": "PA-G04",
+      "verdict": "reference",
+      "evidence": [
+        {
+          "tier": 1,
+          "source_url": "https://backstage.io/docs/features/software-catalog/well-known-relations/",
+          "claim": "Directional dependency/consumer relations and component/API/resource concepts."
+        }
+      ],
+      "risks": [
+        "Do not deploy a new portal; does not establish version-bound qualification."
+      ],
+      "decision_rationale": "Directional dependency/consumer relations and component/API/resource concepts.",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "cand-007",
+      "name": "Prometheus Verify W06 / pv.claim/1",
+      "kind": "pattern",
+      "registry": "none",
+      "fit_for_gap": "PA-G05",
+      "verdict": "reference",
+      "evidence": [
+        {
+          "tier": 1,
+          "source_url": "https://github.com/Prometheus-AGS/prometheus-verify/issues/7",
+          "claim": "Planned receipt provenance and host-owned VLBV acceptance; README explicitly no qualified implementation."
+        }
+      ],
+      "risks": [
+        "Atlas only references receipt; never claims the Verify feature exists in production."
+      ],
+      "decision_rationale": "Planned receipt provenance and host-owned VLBV acceptance; README explicitly no qualified implementation."
+    },
+    {
+      "id": "cand-008",
+      "name": "Existing KBD factory-capability planner",
+      "kind": "service",
+      "registry": "none",
+      "fit_for_gap": "PA-G05",
+      "verdict": "reference",
+      "evidence": [
+        {
+          "tier": 1,
+          "source_url": "https://github.com/Prometheus-AGS/prometheus-skill-system",
+          "claim": "Exact committed source/schema at 649abc2e42b5 verified; read-only pinned requirement index uses stable IDs, scenario statuses, owners/effects."
+        }
+      ],
+      "risks": [
+        "Use independent Atlas report plus existing authorized requirement index mapper; installed schema is missing at expected path, no claim of packaging readiness."
+      ],
+      "decision_rationale": "Exact committed source/schema at 649abc2e42b5 verified; read-only pinned requirement index uses stable IDs, scenario statuses, owners/effects."
+    }
+  ],
+  "build_required": [
+    {
+      "need": "Versioned typed scoped graph and immutable snapshot/receipt storage",
+      "why_no_candidate": "Existing memory graph has string edges and whole-graph read; generic catalog lacks exact provenance/compatibility semantics",
+      "capability_gap_id": "PA-G01"
+    },
+    {
+      "need": "Shared Rust REST/MCP adapters and deterministic graph composition resolver",
+      "why_no_candidate": "Libraries provide transports/query API; domain policy and bounded traversal specific to Atlas",
+      "capability_gap_id": "PA-G02"
+    },
+    {
+      "need": "Source manifest ingestion and independent exact-version proof/impact export",
+      "why_no_candidate": "Existing tools have separate authority; require controlled mapping not duplicate execution",
+      "capability_gap_id": "PA-G05"
+    }
+  ]
+}

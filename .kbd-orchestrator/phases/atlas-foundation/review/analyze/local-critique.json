@@ -1,0 +1,43 @@
+{
+  "mode": "artifact",
+  "verdict": "BLOCK",
+  "judge_model": "qwen3:8b",
+  "producer_model": "unknown",
+  "isolation_mode": "rest-gateway:http://127.0.0.1:11434/v1",
+  "cross_model_check": "unverified-producer-unknown",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "file": "analysis.md",
+      "line": 0,
+      "claim": "Analysis references missing source files critical to evidence validation",
+      "evidence": "Cited paths include MISSING factory-capability-plan.mjs, src/method/query.rs, transport/streamable_http_server/tower.rs which are referenced in analysis but absent from file_tree",
+      "suggested_fix": "Verify file_tree completeness and ensure all referenced source files exist; re-evaluate analysis claims requiring these files"
+    },
+    {
+      "severity": "WARNING",
+      "file": "library-candidates.json",
+      "line": 0,
+      "claim": "Build-required capability gap PA-G01 lacks explicit versioned graph evidence",
+      "evidence": "PA-G01's 'need' for versioned graph is addressed by SurrealDB but lacks direct evidence of typed entity/revision identities or bounded traversal implementation in candidates",
+      "suggested_fix": "Add explicit evidence of typed entity/revision identities and bounded traversal implementation in PA-G01 candidate evaluation"
+    }
+  ],
+  "judge_identity": {
+    "providerConnectionId": "local-ollama",
+    "providerId": "ollama",
+    "modelId": "qwen3:8b"
+  },
+  "checked_classes": [
+    "build-vs-adopt blind spots",
+    "candidates without evaluation",
+    "constraint violations",
+    "gap analysis completeness",
+    "source evidence validity"
+  ],
+  "sycophancy_screen": {
+    "reject_cap": 2,
+    "cap_overridden": false,
+    "cap_default": 2
+  }
+}

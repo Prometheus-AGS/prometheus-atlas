@@ -1,0 +1,34 @@
+{
+  "class": "external-source-readback-not-implementation",
+  "note": "Paths refer to pinned cache/repository checkout, not Atlas. No source code copied.",
+  "sources": [
+    {
+      "source": "surrealdb-4.1.5",
+      "relative_path": "src/method/query.rs",
+      "sha256": "d9a342f3b5bcafdae4ca02c0e7edfe071b7103ecba4dfe92b51c65615765c6f3",
+      "observed_symbol": "pub fn bind",
+      "present": true
+    },
+    {
+      "source": "rmcp-3.17.0",
+      "relative_path": "src/transport/streamable_http_server/tower.rs",
+      "sha256": "0360119b3dc1ead0f2f2c857854fe87f19a5d49383c48debab53ec4aa2047e65",
+      "observed_symbol": "pub struct StreamableHttpService",
+      "present": true
+    },
+    {
+      "source": "prometheus-skill-pack@649abc2e42b5",
+      "relative_path": "schemas/factory-capability-planning-index.schema.json",
+      "sha256": "4b71ca0daf18c1b0090f3f4f40db2d72039e1f123addcf14273446c5f87e795f",
+      "present": true,
+      "installed_flat_path_present": false
+    },
+    {
+      "source": "prometheus-skill-pack@649abc2e42b5",
+      "relative_path": "shared/scripts/factory-capability-plan.mjs",
+      "sha256": "4e237843edfb8294f5154d9713e4787c8e05730e71d10c817f8581d60a800119",
+      "present": true,
+      "installed_flat_path_present": true
+    }
+  ]
+}
