@@ -161,10 +161,10 @@ impl Atlas {
                     if expected != report {
                         return Err(AtlasError::Conflict);
                     }
-                    if let Some(previous) = graph.reports.get(&report.id) {
-                        if previous != &report {
-                            return Err(AtlasError::Conflict);
-                        }
+                    if let Some(previous) = graph.reports.get(&report.id)
+                        && previous != &report
+                    {
+                        return Err(AtlasError::Conflict);
                     }
                     graph.reports.insert(report.id.clone(), report);
                 }

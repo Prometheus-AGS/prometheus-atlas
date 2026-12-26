@@ -69,13 +69,20 @@ def main():
     if any((E/name).exists() for name in ["receipt.json","owned-scratch","b4-start.json"]):raise RuntimeError("prior run state: no blind retry")
     prior=PHASE/"evidence/b4-attempt1/receipt.json"
     if not prior.exists() or sha(prior)!="84d88e8feeb052c2ae0516028dc94cd03b7ec1aca720855bd82c9c2151a5f60d":raise RuntimeError("original failed receipt must remain byte exact")
+    prior2=PHASE/"evidence/b4-attempt2/receipt.json"
+    if not prior2.exists() or sha(prior2)!="ee3928ffa06adf5549a8509a508e99119fb86bd71278ca69eb9122aa82538f28":raise RuntimeError("second failed receipt must remain byte exact")
     meta=json.loads(subprocess.check_output(["cargo","metadata","--no-deps","--locked","--offline","--format-version","1"],cwd=ROOT))
     target=Path(meta["target_directory"]).resolve()
     build=Path(meta["build_directory"]).resolve()
     if target!=(ROOT/"target").resolve() or build!=Path("/Volumes/T7/rust/cargo-build/72/1d5b3cc9d7ac0d").resolve():raise RuntimeError("workspace build-directory identity mismatch")
-    if any((target/"debug"/name).exists() for name in ("prometheus-atlas","atlas-oracle")):raise RuntimeError("unexpected preexisting executable; reconcile before replay")
+    prior_binaries=PHASE/"evidence/lint-correction/prior-binaries.sha256"
+    recorded={line.split()[1]:line.split()[0] for line in prior_binaries.read_text().splitlines()}
+    for name in ("prometheus-atlas","atlas-oracle"):
+        path=target/"debug"/name
+        key=str(path.relative_to(ROOT))
+        if not path.is_file() or recorded.get(key)!=sha(path):raise RuntimeError("prior build artifact identity mismatch")
     start=time.monotonic()
-    receipt={"contractDigest":digest,"candidateCommit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"startedAt":time.time(),"commands":[],"peakRssKiB":0,"peakDiskKiB":0,"peakCpuPercent":0,"verdict":"BLOCKED","attempt":"B5-replay-of-B4","priorReceiptSha256":sha(prior),"targetDirectory":str(target),"buildDirectory":str(build)}
+    receipt={"contractDigest":digest,"candidateCommit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"startedAt":time.time(),"commands":[],"peakRssKiB":0,"peakDiskKiB":0,"peakCpuPercent":0,"verdict":"BLOCKED","attempt":"operator-approved-final-qualification","priorReceiptSha256":sha(prior),"priorReplayReceiptSha256":sha(prior2),"targetDirectory":str(target),"buildDirectory":str(build)}
     (E/"b4-start.json").write_text(json.dumps(receipt,indent=2))
     env={**os.environ,"CARGO_NET_OFFLINE":"true","CARGO_BUILD_JOBS":"4","RAYON_NUM_THREADS":"4","TOKIO_WORKER_THREADS":"4","CARGO_INCREMENTAL":"0","CARGO_PROFILE_DEV_DEBUG":"0"}
     commands=c["boundaryPacket"]["commands"]
