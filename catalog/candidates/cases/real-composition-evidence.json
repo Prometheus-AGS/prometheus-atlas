@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "atlas-assessment-cases/0.1",
+  "purpose": "Source-evidence claims and constraints for future qualification fixtures. Not adopted test contract or production certification.",
+  "cases": [
+    {
+      "caseId": "ATLAS-CASE-E4-IDENTITY-POSITIVE",
+      "evidenceClass": "actual-isolated-runtime-synthetic-data",
+      "scope": "local Mac ARM64, isolated internal Docker network, invented E4 users; no actual deployment",
+      "components": [
+        {
+          "id": "ory-kratos",
+          "version": "26.2.0",
+          "imageId": "d3bcd1220437665c83513fec53d99b7f43c4cac9fe995c8e71da5a1d13bc0f2b"
+        },
+        {
+          "id": "flint-gate",
+          "revision": "3685bf6",
+          "imageId": "0e6f8e99a2023827b572cbb01311b452bd068a8b75abe90cd2fe2da56af58f5f"
+        }
+      ],
+      "evidence": {
+        "receiptName": "e4-prayer-real-local-qualification.md",
+        "sha256": "7e580aa2ad21132eadaa3615fd1a277b29da6abec1feb5942d9c16bd1fbd7be4",
+        "sourceScope": "private validated project ledger",
+        "observations": [
+          "Kratos native login 200; Gate ES256 token issued with verified JWK, tenant, audience, subject, sid, jti",
+          "Anonymous request 401; Kratos revoke 204; whoami 401; Gate route 401 after bounded cache window"
+        ]
+      },
+      "expectedDecision": "locally scoped observed identity-route success; full E4 API sid validation, browser PKCE and production mapping remain unknown"
+    },
+    {
+      "caseId": "ATLAS-CASE-E4-FRF-NEGATIVE",
+      "evidenceClass": "actual-isolated-runtime-synthetic-data",
+      "scope": "same isolated qualification stack and exact token contract",
+      "components": [
+        {
+          "id": "flint-gate",
+          "revision": "3685bf6",
+          "imageId": "0e6f8e99a2023827b572cbb01311b452bd068a8b75abe90cd2fe2da56af58f5f"
+        },
+        {
+          "id": "flint-realtime-fabric",
+          "revision": "ae26f45d",
+          "imageId": "57c4ef9867ba10385321fb9e7b66f0f560229bebe68813266452432ef30e9289"
+        },
+        {
+          "id": "e4-api",
+          "revision": "55542dad3b4e46cdae60a671a4a764f265d3c7ed",
+          "qualification": "66 local candidate operations passed; not deployed"
+        }
+      ],
+      "evidence": {
+        "receiptName": "e4-prayer-real-local-qualification.md",
+        "sha256": "7e580aa2ad21132eadaa3615fd1a277b29da6abec1feb5942d9c16bd1fbd7be4",
+        "sourceScope": "private validated project ledger",
+        "observations": [
+          "FRF actual gRPC Publish rejected Gate-issued ES256 JWT with UNAUTHENTICATED InvalidAlgorithm",
+          "Unauthenticated Ack returned OK but source implementation returns empty Ack without authentication or persistence",
+          "No legitimate publication/subscription/reconnect or row-level event authorization proof on this path"
+        ]
+      },
+      "expectedDecision": "BLOCKED for this exact tuple and required durable authenticated delivery; do not infer all versions fail, and do not infer delivery from Ack status. Candidate API proof is not composite proof."
+    },
+    {
+      "caseId": "ATLAS-CASE-CLINICAL-CONSTRAINT",
+      "evidenceClass": "operator-agreed-design-reference",
+      "scope": "practice-owned Mac Studio appliance, integration design not production-qualified",
+      "components": [
+        {
+          "id": "goadonis-fhir-server",
+          "contract": "FHIR R4"
+        },
+        {
+          "id": "postgresql",
+          "role": "dedicated local database for Go FHIR"
+        },
+        {
+          "id": "bossfang",
+          "role": "authorized deterministic EHR sync"
+        },
+        {
+          "id": "universal-agent-runtime",
+          "role": "governed local inference access"
+        },
+        {
+          "id": "splash",
+          "role": "local model engine, subject to qualification"
+        }
+      ],
+      "evidence": {
+        "specId": "TH-CA-001",
+        "revision": "0.1",
+        "artifact": "docs/integrations/practice-local-clinical-appliance-spec.md",
+        "sha256": "02d3863f7850895bf6dcfc6359d59d1c3b0706cf692aef2693e3bd0356f71c8a"
+      },
+      "expectedDecision": "All clinical services and dedicated PostgreSQL on same practice-controlled Mac Studio. No generic shared/cloud Flint Forge requirement; qualify exact local PostgreSQL/Flint Forge compatibility if proposed, not presumed. No clinical or production proof."
+    }
+  ]
+}
